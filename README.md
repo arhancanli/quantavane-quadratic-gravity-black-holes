@@ -1,0 +1,50 @@
+# Black holes of quadratic gravity at every horizon radius but one, and the absence of particle-like vacuum solutions
+
+**Arhan Canli** (Quantavane). Preprint, version 1.0, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+
+Quadratic gravity adds the squares of the curvature to the action of general relativity: γR − αC² + βR², with C the Weyl tensor. The theory has a massive spin-2 field of mass m, m² = γ/(2α). The paper is about static, spherically symmetric solutions without matter and without cosmological constant, for α, γ > 0 and β ≥ 0 (no tachyons).
+
+## Results
+**Theorem 1.** An asymptotically flat solution with a regular centre is Minkowski space. So gravity alone makes no particle-like object in this class.
+
+**Theorem 2.** (i) There is exactly one number p\* > 0 such that the Schwarzschild black hole with m·r_h = p\* has a static, spherical linear perturbation that changes the Ricci tensor but not R, is regular at the horizon and decays at infinity. It satisfies 0.8748 < p\* < 0.8785.
+(ii) For every horizon radius r_h with m·r_h ≠ p\* there is an asymptotically flat black hole that is not Schwarzschild. It has R = 0, so it solves the theory for every β.
+(iii) It can be chosen lighter than the Schwarzschild black hole of the same radius if m·r_h > p\*, and heavier if m·r_h < p\*. In the first case it has exactly one light ring, inside 3r_h/2; in the second case all its light rings are outside 3r_h/2.
+
+A regular centre means that the metric is C² there. Asymptotically flat means that the area radius goes to infinity, the length of its gradient tends to 1, and g_tt tends to a non-zero constant. No rates are assumed.
+
+The proofs need no computer calculation. With a longer calculation in rational arithmetic (a program) one gets 0.876154 < p\* < 0.876163.
+
+## The idea
+The Ricci tensor of such a solution is given by two functions B and Q. Once they have the same sign outside the light ring, the solution runs away in one of two opposite ways. If neither happens, the massive field has to decay, and the solution is asymptotically flat. Both ways of running away are open conditions. So between a parameter at the horizon that leads to one of them and a parameter that leads to the other there is one that leads to neither. The linear problem on Schwarzschild tells which way comes first, and this changes at p\*.
+
+## What was known
+- H. Lü, A. Perkins, C. N. Pope and K. S. Stelle found these black holes **numerically** in 2015 ([arXiv:1502.01028](https://arxiv.org/abs/1502.01028), [arXiv:1508.00010](https://arxiv.org/abs/1508.00010)), above 0.876. The branch below is in Perkins' thesis (Imperial College London, 2016), in Goldstein and Mashiyane ([arXiv:1703.02803](https://arxiv.org/abs/1703.02803)) and in [arXiv:1704.05493](https://arxiv.org/abs/1704.05493).
+- K. Goldstein and V. Jejjala gave a computer-assisted **proof of existence** for m·r_h = 1 and nearby radii in September 2026 ([arXiv:2609.21797](https://arxiv.org/abs/2609.21797)), with error bounds that this work does not give.
+- The static mode was noted by B. Whitt in 1985, as described in Perkins' thesis, which also proves that there is no mode for m·r_h > 0.894. According to [arXiv:1704.05493](https://arxiv.org/abs/1704.05493) and to B. Kol ([arXiv:hep-th/0608001](https://arxiv.org/abs/hep-th/0608001)) it is the negative mode of Gross, Perry and Yaffe (1982), and there is only one. We do not claim that part (i) is new.
+- That R = 0 follows from the trace of the field equations (W. Nelson, [arXiv:1010.3986](https://arxiv.org/abs/1010.3986), and Lü et al.).
+- For a regular centre and β = 0, H.-J. Schmidt **proved** in 1985 that there is no other solution near Minkowski space ([arXiv:gr-qc/0105107](https://arxiv.org/abs/gr-qc/0105107)), and left open whether one exists further away. Theorem 1 answers this question. Counting parameters and numerical work also suggested the result ([arXiv:1508.00010](https://arxiv.org/abs/1508.00010), [arXiv:2210.13877](https://arxiv.org/abs/2210.13877)).
+- The form of the equations is due to Podolský, Švarc, Pravda and Pravdová ([arXiv:1806.08209](https://arxiv.org/abs/1806.08209)).
+
+We have not found an earlier proof of Theorem 1 beyond a neighbourhood of Minkowski space, or of Theorem 2 (ii) beyond a neighbourhood of m·r_h = 1. Section 1.3 of the paper lists where we searched and what we did not open.
+
+## Limits
+- Open: uniqueness of the second black hole for a given radius, continuity in the radius, the case m·r_h = p\*, stability, and the sign of the mass for large radius (negative in numerical work).
+- Static and spherical solutions only, no cosmological constant, no matter. Nothing is proved about wormholes.
+- The massive spin-2 field is a ghost: its kinetic term has the wrong sign. These are results about the classical field equations. Without a further idea the theory is not an acceptable quantum theory.
+
+## Programs
+The theorems do not depend on them; the sharper bounds for p\* do. Python 3.9 or newer without other packages, about one second or less each. Every program ends with the line `RESULT ALL CHECKS PASSED` or with an error. Details are in `programs/README.txt`.
+
+| Program | What it does |
+|---|---|
+| `threshold.py` | the bounds for p\* from three trial tensors, exact rational arithmetic |
+| `threshold_second.py` | the same bounds with a separately built operator and quadrature |
+| `identities.py` | the equations of the paper on random solutions, exact rational arithmetic |
+| `shooting.py` | numerical solutions: the table of the paper, the sides of p\*, comparison with the published value at m·r_h = 1 |
+
+## Status
+Not peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
+
+## Licence
+Copyright (c) 2026 Arhan Canli (Quantavane). Text: CC BY 4.0 (`LICENSE`). Programs: MIT (`LICENSE-CODE`).

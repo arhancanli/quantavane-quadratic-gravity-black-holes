@@ -1,0 +1,340 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm,top=1.9cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}\newcommand{\cE}{\mathcal E}\newcommand{\cH}{\mathcal H}\newcommand{\rh}{r_{\rm h}}
+\newcommand{\tfr}[2]{{\textstyle\frac{#1}{#2}}}\newcommand{\pr}[1]{\langle#1\rangle}\newcommand{\dv}{\operatorname{div}}
+\emergencystretch=1.5em
+\title{\vspace{-8mm}Black holes of quadratic gravity at every horizon radius but one,\\and the absence of particle-like vacuum solutions}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, 24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study static, spherically symmetric vacuum solutions of quadratic gravity, $\sqrt{-g}\,(\gamma R-\alpha C^2+\beta R^2)$, without tachyons and without a cosmological constant. We prove that an asymptotically flat solution with a regular centre is Minkowski space, so there is no particle-like solution of this kind. For Einstein--Weyl gravity and close to Minkowski space Schmidt proved this in 1985, and left the general case open. We also prove that for every horizon radius $\rh$ except one there is an asymptotically flat black hole different from Schwarzschild. The exceptional radius is the only one at which Schwarzschild has a regular, decaying, static and spherical linear perturbation that changes the Ricci tensor. We show that $0.8748<m\rh<0.8785$ there, where $m$ is the mass of the spin-2 field. The new black hole is lighter than the Schwarzschild black hole of the same radius above this value, and heavier below it. These black holes were found numerically by L\"u, Perkins, Pope and Stelle in 2015, and in September 2026 Goldstein and Jejjala gave a computer-assisted proof of existence for $m\rh=1$ and nearby radii. Our proofs use the signs of two components of the Ricci tensor and a continuity argument, and need no computer. Uniqueness and stability are not treated.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The theory and the definitions}
+Quadratic gravity \cite{St1,St2} has the action $\int d^4x\sqrt{-g}\,\bigl(\gamma R-\alpha\,C_{abcd}C^{abcd}+\beta R^2\bigr)$, where $C$ is the Weyl tensor. The signature is $(-,+,+,+)$, and $R>0$ for a round sphere. We assume $\gamma>0$, no cosmological constant and no matter. On flat space the theory has the graviton, a massive spin-2 field and, if $\beta\ne0$, a scalar, with
+\[m^2=\frac{\gamma}{2\alpha},\qquad m_0^2=\frac{\gamma}{6\beta}.\]
+\emph{No tachyons} means $m^2>0$ and $m_0^2>0$, that is, $\alpha>0$ and $\beta\ge0$. The case $\beta=0$ is Einstein--Weyl gravity.
+
+A static, spherically symmetric metric is $-h\,dt^2+d\ell^2+r^2d\Omega^2$, where $h>0$ and $r>0$ are functions of $\ell$. The function $r$ is the area radius, and $f=|\nabla r|^2=(dr/d\ell)^2$. Where $dr/d\ell\ne0$ this is the usual form $-h\,dt^2+dr^2/f+r^2d\Omega^2$. We do not assume that $r$ is monotone. A \emph{vacuum solution} is such a metric with $h,r$ of class $C^4$ that satisfies the field equations.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Asymptotically flat end:} $r\to\infty$, $f\to1$, and $h$ tends to a positive constant. Nothing is assumed about rates or derivatives. If $r(1-f)$ has a limit, the limit is $2M$ and $M$ is the mass; for Schwarzschild $\rh=2M$.
+\item \emph{Regular centre:} at one end $r\to0$, and the metric extends to a metric of class $C^2$ across $r=0$.
+\item \emph{Black hole of horizon radius $\rh$:} a vacuum solution with one asymptotically flat end, for which at the other end $r\to\rh>0$ and $h\to0$, and which extends analytically across the null hypersurface $h=0$ with non-zero surface gravity (a regular horizon).
+\item \emph{Light ring:} a critical point of $h/r^2$, that is, a radius of circular light rays.
+\end{itemize}
+
+\subsection{Results}
+\begin{theorem}[no particle-like solution]\label{A} Let $\alpha,\gamma>0$ and $\beta\ge0$. A static, spherically symmetric vacuum solution with a regular centre and an asymptotically flat end is Minkowski space. If $\beta=0$, then more is true: a solution with a regular centre that is not flat, continued as far as $h>0$, has neither an asymptotically flat end nor a regular horizon.
+\end{theorem}
+
+\pagebreak[4]
+\begin{theorem}[black holes]\label{B} Let $\alpha,\gamma>0$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(i)] There is exactly one number $p_*>0$ such that the equations linearised at the Schwarzschild metric with $m\rh=p_*$ have a static, spherically symmetric solution with $\delta R=0$ and $\delta R_{ab}\ne0$, regular at the horizon and with $\delta R_{ab}\to0$ at infinity. It satisfies
+\[\frac{6319}{8256}\le p_*^2\le\frac{697360}{903617},\qquad\text{so}\qquad 0.8748<p_*<0.8785 .\]
+\item[(ii)] For every $\rh>0$ with $m\rh\ne p_*$ there is a static, spherically symmetric black hole of horizon radius $\rh$ with $R=0$ and $R_{ab}\ne0$. It is a solution for every $\beta$. In an orthonormal frame its Ricci tensor is bounded by a power of $r$ times $e^{-mr}$ at infinity.
+\item[(iii)] In {\rm(ii)} the black hole can be chosen as follows. If $m\rh>p_*$, then $\rh f'(\rh)>1$, its mass is smaller than $\rh/2$, the mass of the Schwarzschild black hole of the same radius, and it has exactly one light ring, at a radius $r<\frac32\rh$. If $m\rh<p_*$, then $0<\rh f'(\rh)<1$, its mass is larger than $\rh/2$, and it has at least one light ring, all of them at radii $r>\frac32\rh$.
+\end{itemize}
+\end{theorem}
+Here $f'(\rh)$ is the derivative with respect to $r$; for Schwarzschild $\rh f'(\rh)=1$. Numerically $p_*=0.87616$.
+
+\subsection{What was known}
+\emph{Black holes.} L\"u, Perkins, Pope and Stelle found the second family of black holes numerically in 2015 \cite{L1,L2}, for $m\rh>0.876$. They also saw that the mass vanishes at $m\rh=1.143$ and is negative for larger radii. The branch below $0.876$ is in the thesis of Perkins \cite{Pe}, in a paper by Goldstein and Mashiyane \cite{GM} and in \cite{L3}. In September 2026 Goldstein and Jejjala \cite{GJ} gave a proof of existence, a computer-assisted one, for $m\rh=1$ and all sufficiently close radii, with narrow error bounds and local continuity in the radius. They name explicit enclosures on an interval of radii as a further step. Theorem~\ref{B} covers all radii except $p_*/m$, but it gives no error bounds and no continuity in $\rh$.
+
+\emph{The static mode.} We have read parts of Perkins' thesis \cite{Pe}. According to it, Whitt \cite{Wh} noted already in 1985 that Schwarzschild has a single normalisable static, spherical perturbation of this kind, near $m\rh=0.87$, and took it as a sign of a second branch of black holes that crosses there. The thesis calls this calculation an algebraic proof that the second branch exists; as it is described there, it concerns the linearised equation at this one radius. The thesis also proves that Schwarzschild has no asymptotically flat perturbation of this kind if $m\rh>0.894$ (eq.\ (3.2.19) there). The crossing is discussed further in \cite{L3}. According to \cite{L3} and \cite{Ko}, the mode is the negative mode found by Gross, Perry and Yaffe \cite{GPY} (see also \cite{Al}), and it gives the threshold of the Gregory--Laflamme instability \cite{GL,Re,Co}. Of \cite{Wh,GPY,Al} we have read only the abstracts. Both \cite{L3} and \cite{Ko} state that there is only one such mode, and we do not claim that Theorem~\ref{B}(i) is new; we give a proof because the rest depends on it.
+
+\emph{Ricci scalar.} That $R=0$ for static, asymptotically flat black holes with $m_0^2>0$ follows from the trace of the field equations; see Nelson \cite{Ne} and \cite{L1,L2}. We use the same argument at a regular centre.
+
+\emph{Regular centre.} For $\beta=0$ there is an earlier theorem. Schmidt \cite{Sc} proved in 1985 that, for some $\delta>0$, no static, spherically symmetric solution with a regular centre other than Minkowski space satisfies $R_{ab}R^{ab}<\delta m^4$ everywhere. The paper also concludes that asymptotically flat solutions with a regular centre can exist at most for a discrete set of values of the parameter at the centre, and it leaves open whether this set is empty. The question is stated in the same way in the lectures \cite[Section~10.5]{ScL} of 2004. Theorem~\ref{A} answers it: the set is empty. According to \cite{Sc}, Fiedler and Schimming \cite{FS} proved that the solutions are analytic near the centre. Of \cite{FS}, and of a later paper by Schmidt on the same subject \cite{ScA}, we have read only the abstracts.
+
+For general $\beta$ the solutions with a regular centre form a family with few parameters \cite{St2,Ho,L2}, and counting suggests that none is left after the two conditions at infinity. A count does not exclude isolated solutions; the second black hole is isolated in this sense. Silveravalle and Zuccotti \cite{SZ} conclude from numerical work that, apart from one wormhole, Minkowski space is the only vacuum solution with regular curvature. Theorem III.1 of \cite{Ne} is a uniqueness theorem under bounds on the curvature; sign errors in a part of that paper are reported in \cite{L1}. Theorem~\ref{A} has no bound on the curvature, but it needs spherical symmetry.
+
+\emph{Variables.} The form \eqref{metric} of the metric and the equations \eqref{e1}--\eqref{e3} are due to Podolsk\'y, \v{S}varc, Pravda and Pravdov\'a \cite{PSPP}.
+
+We have not found an earlier proof of Theorem~\ref{A} beyond a neighbourhood of Minkowski space, or of Theorem~\ref{B}(ii) beyond a neighbourhood of $m\rh=1$. On 23 and 24 December 2026 we searched the arXiv, INSPIRE (including the papers that cite \cite{L1,L2,SZ,Ne,GJ}), Zenodo, figshare, HAL, OSF, Hexagon and GitHub. We did not use MathSciNet, Google Scholar, Semantic Scholar or MathOverflow, we did not open the thesis of Silveravalle, and several older papers are known to us only by their abstracts, as said above. So the search has gaps.
+
+\subsection{Why it is true}
+Write the metric as $r^2$ times the product of a unit sphere and a two-dimensional metric. Then the equations are short. The massive field is the Ricci tensor, and since its trace vanishes it is given by two functions $B$ and $Q$. These obey a linear system along the solution, and the quadrants of the $(B,Q)$ plane work as traps: once $B$ and $Q$ have the same sign outside the light ring, the solution runs away in one of two opposite ways. If it falls into neither trap, the massive field must decay, and the solution is asymptotically flat. The two traps are open conditions. So between two values of the parameter at the horizon that lead to different traps there is a value that leads to none. Near Schwarzschild the linear problem tells which trap comes first, and this changes at $m\rh=p_*$. With a regular centre the solution is in a trap from the beginning. The hypothesis $m^2>0$ enters as the sign in $p'=r^4Q/h$ below.
+
+\subsection{Meaning and limits}
+In general relativity a static vacuum with a regular centre is flat, and the mass and the radius of a static black hole determine each other. Theorem~\ref{A} says that quadratic terms do not make particle-like objects out of gravity alone, in the static and spherical class. Theorem~\ref{B} says that in this theory a black hole with a given radius need not have the mass of the Schwarzschild solution, for any radius except possibly one.
+
+\emph{Open here:} uniqueness of the second black hole for given $\rh$; continuity of the family in $\rh$; the case $m\rh=p_*$; stability, where numerical work finds instabilities \cite{HZ,LPZ}; negative mass for large radius, which is only numerical. The theorems are about static and spherical solutions without cosmological constant. Theorem~\ref{A} says nothing about solutions with matter or with a singular or merely continuous centre. We prove nothing about wormholes.
+
+These are statements about the classical field equations. The massive spin-2 field of quadratic gravity is a ghost, that is, its kinetic term has the wrong sign, so that the quantum theory has negative energies or states of negative norm, and without a further idea it is not an acceptable quantum theory. If the quadratic terms are only the first terms of a longer series, solutions with curvature of order $m^2$ are outside the range in which the other terms can be neglected.
+
+\section{Equations}\label{eq}
+\subsection{Reduction}
+We use units with $m=1$. Every static, spherically symmetric metric can be written, with a new coordinate $z$, as
+\begin{equation}\label{metric}ds^2=r(z)^2\bigl[d\Omega^2-2\,du\,dz+H(z)\,du^2\bigr],\qquad h=-r^2H .\end{equation}
+Here $H<0$, $du=dt+dz/H$ and $d\ell=r\,|H|^{-1/2}dz$. A prime is $d/dz$. One may replace $z$ by $cz+{\rm const}$ and $H$ by $c^2H$. The bracket is the product of $S^2$ with a two-dimensional metric; its scalar curvature is $q:=H''+2$. Up to the factor $\sin\theta$,
+\[\sqrt{-g}\,C^2=\tfr13q^2,\qquad \sqrt{-g}\,R=q\,r^2+6r(Hr')' .\]
+For $\beta=0$ the Lagrangian is, up to a factor and a derivative, $\frac12q^2+18Hr'^2+6H'rr'-6r^2$. Variation of $H$, of $r$ and of the coefficient of $du\,dz$ gives, with $p:=q'$,
+\begin{gather}
+\label{e1} q''=6\,(r\,r''-2r'^2),\\
+\label{e2} (Hr')'=-\tfr16\,q\,r ,\\
+\label{e3} 6\,(H'rr'+3Hr'^2+r^2)=H'p-\tfr12q^2+2q .
+\end{gather}
+Restricting the action to invariant metrics is legitimate \cite{Pa}, and the equations agree with \cite{PSPP}. Equation \eqref{e2} is $R=0$. The derivative of \eqref{e3} follows from \eqref{e1} and \eqref{e2}. Solutions are analytic where $H\ne0$. If $R=0$, the term $\beta R^2$ does not contribute to the field equations, so solutions of \eqref{e1}--\eqref{e3} solve the theory for every $\beta$.
+
+\subsection{Derived quantities}
+Let $s=r'/r^2$; then $f=hs^2$. Further let
+\[G=\frac{h'}{r^2},\quad \xi=s\,r\,G,\quad W=hs=-Hr',\quad Q=q-6\xi,\quad B=1-f-\xi,\quad E=r^2B .\]
+The Ricci tensor is
+\begin{equation}\label{ric}R^t{}_t=\frac{\frac13Q-B}{r^2},\qquad R^r{}_r=-\frac B{r^2},\qquad R^\theta{}_\theta=R^\varphi{}_\varphi=\frac{B-\frac16Q}{r^2}.\end{equation}
+So $B=Q=0$ identically means Ricci-flat, that is, Schwarzschild or flat. From \eqref{e1}--\eqref{e3} one obtains by differentiation
+\begin{gather}
+\label{i1} s'=\frac{rQ}{6h},\qquad p'=\frac{r^4Q}h=6(rr')'-18r'^2,\\
+\label{i2} G'=\tfr23(3-3f-q),\qquad f'=\tfr16\,sr\,(q+Q),\qquad W'=\tfr16\,rq,\qquad srH'=2f-\xi,\\
+\label{i3} 6E=H'p-\tfr12q^2+2q,\qquad 6E'=\frac{H'r^4Q}h,\\
+\label{i4} Q'=p+6sr\bigl(\xi+\tfr23Q-2B\bigr)-\frac{r^2GQ}h .
+\end{gather}
+If $s>0$ we write a dot for $d/d\ln r=(sr)^{-1}d/dz$ and put $\zeta=\xi/f=d\ln h/d\ln r$. Then
+\begin{gather}
+\label{d1} \dot f=1-f-B+\tfr13Q=\xi+\tfr13Q,\qquad \dot E=\frac{2f-\xi}{6f}\,r^2Q,\qquad \bigl(r(f-1)\bigr)^{\textstyle\cdot}=r\bigl(\tfr13Q-B\bigr),\\
+\label{d2} f\,\dot\zeta=-\xi(1+\zeta)+2B-\tfr23Q-\tfr16\zeta Q,\qquad srH'=f(2-\zeta),\\
+\label{d3} H'Q'=6B\,(r^2-4f)+QK,\qquad K=\tfr12Q+6\xi-2+srH'(4-\zeta).
+\end{gather}
+For \eqref{d3} multiply \eqref{i4} by $H'$ and use \eqref{i3}. Since $h/r^2=-H$, light rings are the zeros of $H'$. We say \emph{inside} where $H'<0$, that is $\zeta>2$, and \emph{outside} where $H'>0$.
+
+\begin{lemma}\label{corner} Let $H<0$ and $s>0$ at a point $z_0$ of a solution that is not Ricci-flat. {\rm(a)} If $Q=Q'=0$ at $z_0$, then $Q''=24\,s^2r^2B$ at $z_0$. {\rm(b)} If $B=Q=0$ at $z_0$, then $BQ>0$ at all other points close to $z_0$.\end{lemma}
+\begin{proof} (a) At $z_0$ we have $s'=p'=0$, $(sr)'=s^2r^2$, $B'=-2srB$ and $\xi'=sr(2B-\xi)$. So the derivative of \eqref{i4} is $6s^2r^2(\xi-2B)+6s^2r^2(2B-\xi+4B)$. (b) If $H'(z_0)\ne0$, then \eqref{i3} and \eqref{d3} are a regular linear homogeneous system for $(E,Q)$ near $z_0$, so $E=Q=0$ there, and everywhere by analyticity. This was excluded. If $H'(z_0)=0$, then $\xi=2f$, so $f=\frac13$, $q=6\xi=4$ and $H''=2$. $Q$ is not identically zero, since otherwise $E$ is constant, hence zero. So $Q=c\,(z-z_0)^n+\dots$ with $c\ne0$, $n\ge1$, and by \eqref{i3} $E=c_1(z-z_0)^{n+2}+\dots$, where $c_1$ has the sign of $c$.\end{proof}
+
+\begin{lemma}\label{hor} Let $d>-1$ and $\rh>0$. There is exactly one solution, analytic near $z=0$, with $H=0$, $H'=-1$, $r=\rh$, $q=6(1+d)$ at $z=0$. It depends analytically on $d$ and $\rh$. At $z=0$
+\[r'=(1+d)\rh,\quad p=6\rh^2d-(1+d)(6+18d),\quad f=0,\quad \dot f=1+d,\quad B=-d,\quad Q=0,\quad Q'=3\rh^2d .\]
+For $d=0$ it is Schwarzschild. The surface $z=0$ is a regular horizon.\end{lemma}
+\begin{proof} Written as a first order system for $(r,r',H/z,H',H'',H''')$, the equations have a regular singular point at $z=0$. The exponents of $r'$ and $H/z$ are $-1$ and the others are $0$, none is a positive integer, so for given data that satisfy \eqref{e2} and \eqref{e3} at $z=0$ there is one analytic solution. From $h'=r^2$ at $z=0$ we get $G=1$ and $\xi=1+d$. For $Q'$ note that $r^2GQ/h\to Q'$ in \eqref{i4}. The metric \eqref{metric} is analytic across $H=0$.\end{proof}
+
+\section{Proof of Theorem \ref{A}}
+\emph{The Ricci scalar vanishes.} For $\beta=0$ the trace of the field equations is $R=0$. Let $\beta>0$. The trace is $\Box R=m_0^2R$, that is
+\[F'=m_0^2\,r^4R,\qquad F:=r^2|H|R'=hR' .\]
+At a regular centre $R$ is bounded, $h$ tends to a positive constant and $dz=dr/(r^2s)$ with $s$ tending to a positive constant. So $F$ has a limit $F_0$ at the centre. If $F_0\ne0$, then $R'=F/h$, and $R$ would grow like $1/r$. So the flux $F$ vanishes at the centre. As $(RF)'=h\,R'^2+m_0^2r^4R^2\ge0$, we have $RR'\ge0$, and $|R|$ is non-decreasing. If $R$ is not zero, then after a certain point $R\ge c$ or $R\le-c$ with a constant $c>0$. We show that this is impossible at an asymptotically flat end. There $r$ is a coordinate since $f\to1$. Put $\nu=\sqrt h$, $\lambda=\sqrt f$, and let a prime be $d/dr$ in this paragraph only. Then
+\[\frac{\nu r^2R}\lambda=\frac{2\nu(1-f)}\lambda-4(\nu r\lambda)'+4\nu\lambda+4r\lambda\nu'-2(r^2\lambda\nu')' .\]
+Integrate up to $X$ and let $Y(X)=\int^Xr\lambda\nu'\,dr$. If $R\ge c$ this gives $c_1X^3\le O(X)+4Y-2XY'$ with $c_1>0$. So $(Y/X^2)'\le-\frac12c_1+O(X^{-2})$, hence $Y\le-\frac13c_1X^3$ for large $X$, then $Y'\le-c_2X^2$ and $\nu'\le-c_3X$. This contradicts the positive limit of $\nu$. If $R\le-c$, the same holds with reversed signs. So $R=0$, and $g$ solves \eqref{e1}--\eqref{e3}. (With $F=0$ at the horizon, where $H=0$, the same argument shows that $R=0$ for every black hole as defined above if $\beta>0$, without an assumption on the decay of $R$; compare \cite[Section~2]{L3}, where a boundary term at infinity is assumed to vanish.)
+
+\emph{Expansion at the centre.} Let $h\to1$ at the centre, which we can achieve by scaling $t$. The curvature is continuous there. The sectional curvatures of the planes $(\theta,\varphi)$ and $(t,\theta)$ give
+\[f=1+b\,r^2+o(r^2),\qquad dh/dr=2a\,r+o(r),\]
+and $R=-6(a+b)$ at $r=0$, so $b=-a$. The Weyl tensor vanishes at the centre, since the metric is static and invariant under rotations. As $q^2=3r^4C^2$, we have $q=o(r^2)$. The centre is at $z=-\infty$, with $s=\sqrt{f/h}\to1$. So, for $a\ne0$,
+\[G\sim2ar,\qquad\xi\sim2ar^2,\qquad 1-f\sim ar^2,\qquad Q\sim-12ar^2 .\]
+By \eqref{i1} $p$ has a limit at $z=-\infty$, and the limit is $0$ because $q\to0$. So near the centre $p$, and then $q$, has the sign of $-a$.
+
+\emph{The case $a=0$.} Let $M_1(r)$ be the supremum over the smaller radii of $|G|/r+|1-f|/r^2+|q|/r^2$; it tends to $0$ with $r$. Then $s=1+O(r^2M_1)$ and $|Q|\le C\,r^2M_1$. Integration of \eqref{i1} gives $p=O(r^5M_1)$ and $q=O(r^4M_1)$. By \eqref{i2} the vector $(G/r,(1-f)/r^2)$ satisfies a linear equation in $\ln r$ with the matrix $\bigl(\begin{smallmatrix}-1&2\\1&-2\end{smallmatrix}\bigr)$ and an error $O(r^2M_1)$. The eigenvalues are $0$ and $-3$. Since the vector tends to $0$ at the centre, both components are $O(r^2M_1)$. So $M_1\le C\,r^2M_1$, hence $M_1=0$ for small $r$, and the solution is flat.
+
+\emph{The case $a<0$.} Near the centre $s>0$ and
+\[G<0,\qquad f>1,\qquad q>0,\qquad p>0 .\]
+As long as these hold and $h>0$, we have $\xi<0$ and $Q=q-6\xi>0$. By \eqref{i1} and \eqref{i2} $p$, $s$, $f$, $q$ increase and $G$ decreases. So the inequalities hold for ever, and $f>1$ increases. There is no asymptotically flat end, where $f\to1$, and no regular horizon, where $f=0$.
+
+\emph{The case $a>0$.} Near the centre $s>0$ and
+\[G>0,\qquad f<1,\qquad q<0,\qquad p<0 .\]
+As long as these hold and $s>0$, we have $\xi>0$ and $Q=q-6\xi<0$. So $p$, $s$, $f$, $q$ decrease and $G$ and $h$ increase. If $s>0$ for ever, there is no asymptotically flat end since $f<1$ decreases, and no horizon since $h$ increases.
+
+Let $s=0$ for the first time at $z_1$. There $\xi=0$ and $s'=rq/(6h)<0$, so $r'<0$ just after $z_1$. We claim that $r'<0$ as long as $H<0$. Integrate \eqref{i1} from the centre, where all boundary terms vanish:
+\begin{equation}\label{turn}p=6\,r\,r'-18\int_{-\infty}^zr'^2\,dz .\end{equation}
+Let $z_2>z_1$ be the next zero of $r'$. On $(z_1,z_2)$ we have $r'<0$, so $p<0$ and $q(z_2)<q(z_1)<0$. At $z_2$ equation \eqref{e2} is $r''=-qr/(6H)$, which is negative. But $r'<0$ before $z_2$ and $r'(z_2)=0$ give $r''(z_2)\ge0$, a contradiction. So $r$ decreases after $z_1$ as long as $H<0$, and there is no asymptotically flat end. Moreover $q<0$ after $z_1$, so $W(z_1)=0$ and $W'=\frac16rq<0$. At a regular horizon $W=-Hr'$ would return to $0$, which is impossible. This proves Theorem~\ref{A}.\hfill$\square$
+
+\section{Two regions that lead to asymptotic flatness}\label{reg}
+In this section a solution starts at a horizon as in Lemma~\ref{hor}, with $d\ne0$, and is followed to larger $z$ with $H<0$.
+
+\begin{lemma}\label{up} Let $d>0$, and follow the solution as long as $B<0<Q$. Then $s>0$ and
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] it cannot leave this region through $B=0$ while $H'\le0$. It leaves through $B=0$ only with $B'>0$ and $Q>0$, and through $Q=0$ only with $Q'<0$ and $B<0$;
+\item[(ii)] if it never leaves the region, then it has an asymptotically flat end, exactly one light ring, at a radius $r_1<\frac32\rh$, and $M<\frac12\rh$.
+\end{itemize}\end{lemma}
+\begin{proof} The region is entered at once by Lemma~\ref{hor}. By \eqref{i1} $s$ increases, so $s>0$.
+
+(i) While $H'\le0$, $E$ does not increase by \eqref{i3}, so $E\le-\rh^2d$. Where $H'>0$ and $Q>0$, $E'>0$. A point with $B=Q=0$ cannot be the first exit by Lemma~\ref{corner}(b). If $Q=0>B$ at the first exit, then $Q'\le0$, and $Q'=0$ would give $Q''<0$ by Lemma~\ref{corner}(a), so $Q<0$ just before.
+
+(ii) \emph{Inside.} While $H'\le0$, $\xi=2f-srH'>0$, so $G>0$ and $q=Q+6\xi>0$. In \eqref{d2} the terms with $B$ and $Q$ are negative, so $\dot\zeta<-\zeta(1+\zeta)$. Hence $r\zeta/(1+\zeta)$ decreases, and at the horizon it is $\rh$. So $\zeta=2$ at a radius below $\frac32\rh$, if the solution reaches that far. It does. Indeed $r'=r^2s\ge\rh^2s(0)>0$, so this takes a finite interval of $z$. On it $r$ is bounded, and $0\ge H'=-1+\int q\,dz-2z$ bounds $\int q\,dz$, so $W=\frac16\int rq\,dz$ is bounded. $|H|$ does not decrease, so $r'=W/|H|$ is bounded, and by \eqref{i1} $p$ is bounded. So nothing becomes infinite.
+
+\emph{Outside.} At $\zeta=2$ and at $\zeta=0$ equation \eqref{d2} gives $\dot\zeta<0$. So $\zeta<2$ from the light ring on, and there is only one light ring. Now $E<0$ increases, so $|E|$ and $|B|$ decrease. By \eqref{d1} $\dot f=1+|B|-f+\frac13Q$. As long as $f\le\frac12(1+|B|)$, $\dot f\ge\frac12$; so from some radius on $f>\frac12(1+|B|)$, and then
+\[\frac{2f-\xi}f=3-\frac{1+|B|}f\ge1 .\]
+With \eqref{d1} $\int r^2Q\,d\ln r\le6|E|$ from there on, which is finite, and before that $\int Q\,d\ln r$ is bounded because $f$ is. Also $\zeta=(1+|B|)/f-1$ lies in $(-1,2)$. So on bounded sets of radii $h$, $f$, $s$ stay between positive bounds, and $p$, $q$, $G$ are bounded by \eqref{i1} and \eqref{i2}. Hence the solution continues to $r\to\infty$. Both $rB=E/r$ and $rQ$ are integrable with respect to $\ln r$. So by \eqref{d1} $r(f-1)$ has a limit $-2M$. Then $\zeta=O(1/r)$, and $h$ has a positive limit. Finally $r(f-1)$ increases from its value $-\rh$ at the horizon, so $-2M>-\rh$.\end{proof}
+
+For the other sign we need one more set. Let
+\[\cE=\{H'<0,\ q<0,\ p<0\}.\]
+
+\begin{lemma}\label{down} Let $-1<d<0$, and follow the solution as long as $s>0$, $B\ge0$, $Q<0$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] If it is in $\cE$ at a point with $s>0$, then it stays in $\cE$ and $Q<0$ as long as $s>0$.
+\item[(ii)] It reaches $Q=0$ only with $Q'>0$ and $B>0$.
+\item[(iii)] If $s=0$ is reached with $B\ge0$ and $Q<0$ before, then it was in $\cE$ just before.
+\item[(iv)] If $B=0$ at a point of this part of the solution, then either $B<0$ or the solution is in $\cE$ just after.
+\item[(v)] If it never reaches $Q=0$, never has $B<0$ and is never in $\cE$, then it has an asymptotically flat end, at least one light ring, all its light rings are at radii $r>\frac32\rh$, and $M>\frac12\rh$.
+\end{itemize}\end{lemma}
+\begin{proof} At the horizon $B=-d>0$, $Q'<0$, $q>0$, $H'<0$. Throughout $p'<0$ and $s'<0$. So we have
+
+\hspace*{5mm}$(*)$ if $q\le0$ at some point, then $p<0$ there and later.
+
+(i) $H'<0$ and \eqref{i2} give $\xi=2f-srH'>0$, so $Q=q-6\xi<0$. Now $H''=q-2<0$, $q'=p<0$ and $p'<0$.
+
+(ii) At the first zero of $Q$ we have $Q'\ge0$. If $B=0$ there, Lemma~\ref{corner}(b) gives $BQ>0$ just before, which is false. So $B>0$, and if $Q'=0$, then $Q''>0$ and $Q>0$ just before, which is false.
+
+(iii) At $s=0$ we have $f=\xi=0$, $B=1$ and $q=Q\le0$, so $p<0$ by $(*)$. If $Q=0$, then $s'=0$, $\xi'=0$ and $Q'=p<0$, so $Q>0$ just before, which is false. So $q<0$. Equation \eqref{i3} is $H'p=6r^2+\frac12q^2-2q>0$, so $H'<0$. The three strict inequalities hold just before as well.
+
+(iv) If $B\ge0$ also just after, then $E$ has a minimum, so $E'=0$ and $H'=0$. So $\xi=2f$ and $f=\frac13$, and \eqref{i3} gives $q=0$ or $q=4$. As $Q=q-4<0$, $q=0$. Then $p<0$ by $(*)$ and $H''=-2$, so the solution is in $\cE$ just after.
+
+(v) By (iii) $s>0$ always, and by (iv) $B>0$ always. We go on in six steps.
+
+1. \emph{$H$ does not tend to $0$ at a finite $z$ with bounded $r$.} Suppose that it does. As $s$ decreases, $r'=r^2s$ is bounded, and $r$, $s$, $r'$, then $p$ by \eqref{i1}, then $q$, $H'$ have limits. $H'\ge0$ in the limit. $W>0$ tends to $0$, and $W'=\frac16rq$; so $q\le0$ in the limit, and $p<0$ by $(*)$. In the limit \eqref{e3} is $6(H'rr'+r^2)=H'p-\frac12q^2+2q\le0$, a contradiction. The same bounds show that nothing else becomes infinite at a finite $z$ with bounded $r$.
+
+2. \emph{$r\to\infty$.} Otherwise $r$ and $r'$ are bounded and $z\to\infty$. If $p<0$ somewhere, then $p$ stays below a negative constant, so $q\to-\infty$ and $H'\to-\infty$: the solution enters $\cE$, which is excluded. If $p\ge0$ always, then $q\ge q(0)>0$, $W$ grows at least linearly, and $H''\ge-2$ gives $|H|\le C(1+z^2)$. So $r'=W/|H|\ge c\,z/(1+z^2)$ for large $z$, and $r$ is unbounded, a contradiction.
+
+3. \emph{Once $H'>0$, it stays positive.} Otherwise let $H'>0$ on $(z_1,z_0)$ and $H'(z_1)=H'(z_0)=0$. Then $q(z_1)\ge2\ge q(z_0)$, and $p$ decreases strictly, so $p(z_0)<0$. If $q(z_0)=2$, then $H''=0$ and $H'''=p<0$ at $z_0$, so $H'<0$ just before, a contradiction. So $q(z_0)<2$, and after $z_0$ $H'<0$, $q<2$ and $p\le p(z_0)<0$. The solution enters $\cE$ if it exists for a sufficiently long interval of $z$. It does: inside $\zeta>2$, so $h\ge c\,r^2$, and $\xi>2f$ gives $f<\frac13(1-B)<\frac13$. So $s=\sqrt{f/h}\le C/r$ and $r'\le Cr$, and $r$ is finite at finite $z$. This is excluded.
+
+4. \emph{$H'>0$ from some point on.} Otherwise $H'\le0$ always by step 3, and $z\to\infty$ as just shown. If $p<0$ somewhere, the solution enters $\cE$ as in step 2. So $p\ge0$ and $q$ does not decrease. $q>2$ is impossible, since then $H'\to+\infty$. So $0<q\le2$, and \eqref{i3} gives $6r^2B\le2q-\frac12q^2\le2$. From $\xi\ge2f$ we get $\xi\ge\frac23(1-B)$, and so $Q=q-6\xi\le-2+4B\le-1$ for large $r$. So $p'=r^2Q/|H|\le-r^2/|H|$, where $|H|\le C(1+z^2)$. As $p\ge0$, $p(z)\ge\int_z^\infty r^2|H|^{-1}dz\ge c/z$ for large $z$, and $q=\int p\,dz$ is unbounded, a contradiction.
+
+5. So the solution is outside from a last light ring on. There $\dot E<0$ and $0<E\le E_1$, where $E_1$ is the value at the light ring. Also $\xi<2f$, so $f>\frac13(1-B)$. By \eqref{d1}
+\[\dot f=1-f-B-\tfr13|Q|,\qquad \int\frac{2f-\xi}f\,r^2|Q|\,d\ln r\le6E_1,\qquad\frac{2f-\xi}f=3-\frac{1-B}f\ge\frac12\ \text{ where }f\ge0.4 .\]
+Take $r_2$ so large that $B\le0.01$ and $4E_1/r^2\le0.01$ for $r\ge r_2$. So for $r\ge r_2$ the integral of $\frac13|Q|$ over the set where $f\ge0.4$ is at most $0.01$. Suppose that $f<0.45$ for all $r\ge r_2$. Then $f$ lies in $(0.33,0.45)$, and over each unit of $\ln r$ the integral of $\frac13|Q|$ is at least $0.54-0.12=0.42$. Moreover $\zeta=(1-B)/f-1$ lies in $(1.1,2)$, so $c\,r^{1.1}\le h\le C\,r^2$ and $sr\le C\,r^{0.45}$. By \eqref{i1} $\dot p=r^3Q/\sqrt{fh}\le-c\,r^2|Q|$, so $p\le C-c\,r^2$, and $\dot q=p/(sr)\to-\infty$. So $q\to-\infty$ and $Q<q\to-\infty$, and by \eqref{d1} $f$ becomes negative, a contradiction.
+
+6. So $f\ge0.45$ at some $r\ge r_2$. After that $f$ does not fall to $0.4$: where $0.4\le f\le0.45$ we have $\dot f\ge0.54-\frac13|Q|$, and the integral of $\frac13|Q|$ is at most $0.01$. So $\int r^2|Q|\,d\ln r<\infty$. As in Lemma~\ref{up}, $rB=E/r$ and $rQ$ are integrable, $r(f-1)$ has a limit $-2M$, $\zeta=O(1/r)$ and $h$ has a positive limit. $r(f-1)$ decreases from $-\rh$, so $-2M<-\rh$. While $\zeta>0$, the terms with $B$ and $Q$ in \eqref{d2} are positive, so $\dot\zeta>-\zeta(1+\zeta)$ and $r\zeta/(1+\zeta)>\rh$. This holds at least up to the last light ring, and at a light ring $\zeta=2$, so $r>\frac32\rh$.\end{proof}
+
+\begin{lemma}\label{decay} For the solutions of Lemma~\ref{up}(ii) and Lemma~\ref{down}(v) there are constants $C,a$ with $|R_{ab}|\le C\,r^a\,e^{-mr}$ in an orthonormal frame, for large $r$.\end{lemma}
+\begin{proof} Outside $E$ and $Q$ do not vanish and have opposite signs. Let $v=-d\ln|E|/dr=-(2f-\xi)\,rQ/(6fE)>0$. From \eqref{d1} and \eqref{d3}
+\[\frac{dv}{dr}=v^2-\frac{1-4f/r^2}f+v\Bigl[\frac1r+\frac K{r\,(2f-\xi)}+\frac{d}{dr}\ln(2-\zeta)\Bigr].\]
+Here $f-1$, $\zeta$ and $\xi$ are $O(1/r)$, $E$ is bounded, and $|Q|\le Cv/r$. So $dv/dr=v^2-1+\vartheta\,(1+v^2)$ with $|\vartheta|\le C/r$. If $v^2(1-C/r)>1+C/r$ at one large $r$, then this remains true, and $v$ becomes infinite at a finite radius. If $v^2(1+C/r)<1-C/r$ at one large $r$, then this remains true, and $v$ reaches $0$ at a finite radius. Both are impossible. So $v=1+O(1/r)$, hence $|E|\le Cr^ae^{-r}$, and $Q$ has a bound of the same form.\end{proof}
+
+\section{The linear problem on Schwarzschild}\label{lin}
+\subsection{The linear system}
+Let $x=r/\rh$, $\mu=\rh^2$ (with units, $\mu=(m\rh)^2$), $w=1/x$ and
+\[f=1-w,\qquad \zeta=w/f=1/(x-1),\qquad N=2-3w,\qquad k=\tfr13(\mu x^3-2).\]
+On Schwarzschild $\xi=w$, $2f-\xi=N$ and $K=2+N(2-\zeta)$ in \eqref{d3}. Let $E$, $Q$ now be the perturbations of first order, $b=E/r$ and $\sigma=rQ/6$. A dot is $d/d\ln x$. The linear parts of \eqref{d1} and \eqref{d3} are
+\begin{equation}\label{l1}\dot b=-b+\frac Nf\,\sigma,\qquad \dot\sigma=\frac{\mu x^2-4f}N\,b+\Bigl(\frac2N+3-\zeta\Bigr)\sigma .\end{equation}
+The light ring $N=0$ is not a singular point: with $\psi=(\sigma+kb)/N$ one gets, from $\dot k=3k+2$, $\dot N=2-N$ and $\mu x^2-4f=(2-N)k-2N$,
+\begin{equation}\label{l2}(x-1)\frac{db}{dx}=-(f+kN)\,b+N^2\psi,\qquad (x-1)\frac{d\psi}{dx}=(4f-w+kN)\,\psi-k(1+k)\,b .\end{equation}
+So at $x=\frac32$ every solution is regular, and $\sigma=-kb$ there. At $x=1$ the exponents are $0$ and $-1$. So the solution regular at the horizon is unique up to a factor. It has $\sigma(1)=0$, $\psi(1)=-k(1)b(1)$, and $d\sigma/dx=-\frac12\mu b$ at $x=1$. At infinity the solutions behave like $e^{\pm\sqrt\mu\,x}$ times powers of $x$; for the growing ones $b$ and $\sigma$ have the same sign for large $x$. For the regular solution with $b(1)=1$ let $A(\mu)$ be the coefficient of the growing solution, which we normalise with $b>0$ for large $x$. It is a continuous function of $\mu>0$. The mode in Theorem~\ref{B}(i) is a zero of $A$.
+
+\begin{lemma}\label{signs} Let $(b,\sigma)$ be the regular solution with $b(1)=1$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(a)] If $\mu>\frac{16}{27}$, then $b>0>\sigma$ on $(1,\frac32]$. After that there are three cases. Either $b>0>\sigma$ for ever and $A(\mu)=0$; or $\sigma$ becomes positive while $b>0$, and $A(\mu)>0$; or $b$ becomes negative while $\sigma<0$, and $A(\mu)<0$.
+\item[(b)] If $\mu\le\frac{16}{27}$, then there is $x_0>1$ with $\sigma(x_0)>0$ and $b>0$ on $[1,x_0]$. Moreover $A(\frac{16}{27})>0$.
+\item[(c)] If $\mu\ge2$, then $A(\mu)<0$.
+\end{itemize}\end{lemma}
+\begin{proof} We have $\sigma<0$ just after $x=1$. As long as $\sigma<0$ and $x<\frac32$, \eqref{l1} gives $\dot b>-b$. So $b$ stays positive as long as $\sigma<0$, up to and including $x=\frac32$.
+
+(a) Here $\mu x^2-4f=\mu x^2-4+4/x\ge3(4\mu)^{1/3}-4>0$. At a first zero of $\sigma$ before $\frac32$ we would have $\dot\sigma=(\mu x^2-4f)\,b/N<0$, which is impossible. At $x=\frac32$ we have $\sigma=-kb<0$. For $x>\frac32$ the region $b>0>\sigma$ can be left only in the two ways stated. After that $b$ and $\sigma$ have the same sign for ever, because now $N>0$ and $\mu x^2-4f>0$ in \eqref{l1}, and $|\sigma|$ grows. So the solution is not decaying, and $A$ has the sign of $b$. For $A=0$ the first case must hold, and in the first case the solution is not growing.
+
+(b) Let $\mu<\frac{16}{27}$. If $\sigma<0$ on $(1,\frac32)$, then $\sigma(\frac32)=-k(\frac32)\,b(\frac32)$ would be positive, because $k(\frac32)=\frac13(\frac{27}8\mu-2)<0$. So $\sigma$ has a first zero before $\frac32$, and there $b>0$ and $\dot\sigma\ge0$. If $\dot\sigma=0$, then $\mu x^2=4f$ and $\ddot\sigma=(2\mu x^2-4w)\,b/N=4b>0$, so $\sigma>0$ just before, which is false. So $\sigma>0$ just after.
+
+Let $\mu=\frac{16}{27}$. Then $\mu x^2-4f=\frac{4}{27x}(2x-3)^2(x+3)$. As in (a), $\sigma<0$ on $(1,\frac32)$, and $\sigma(\frac32)=0$. Let $n=2x-3$ and $\sigma=C_1n+C_2n^2+\dots$ near $n=0$; then $C_1\ge0$. If $C_1=0$, the terms of first order in \eqref{l1} are $6C_2=\frac23b+3C_2$, so $C_2=\frac29b>0$ and $\sigma>0$ before $\frac32$, which is false. So $C_1>0$, and $\sigma>0$ and $b>0$ just after $\frac32$. For $x>\frac32$ both stay positive as in (a), and $A>0$.
+
+(c) By (a) it is enough that $b$ has a zero. Suppose $b>0$ for all $x$ and put $\tilde\psi=-\psi$. For $x>1$ we have $k>0$. $\tilde\psi(1)=k(1)\ge0$, and if $k(1)=0$, that is $\mu=2$, then $d\tilde\psi/dx=1$ at $x=1$. Where $\tilde\psi=0$, \eqref{l2} gives $d\tilde\psi/dx>0$. So $\tilde\psi>0$ for $x>1$. For $x\ge\frac32$ we have $4f-w\ge2f$, so $\dot{\tilde\psi}\ge2\tilde\psi$, and $\dot b\le-(N^2/f)\,\tilde\psi$. So $b\to-\infty$, a contradiction.\end{proof}
+
+\subsection{The operator}
+Consider the Euclidean Schwarzschild metric with horizon radius $1$,
+\[f\,d\tau^2+dx^2/f+x^2d\Omega^2,\qquad f=1-1/x,\quad x\ge1,\]
+with $\tau$ of period $4\pi$. It is complete and Ricci-flat. Let $(L\rho)_{ab}=\Box\rho_{ab}+2R_{acbd}\,\rho^{cd}$ for symmetric tensors. Let $V$ be the space of square integrable, trace-free symmetric tensors that are invariant under rotations and under translation and reflection of $\tau$. In an orthonormal frame they have the form
+\[\rho=\operatorname{diag}(-c+e,\,-c-e,\,c,\,c),\qquad |\rho|^2=4c^2+2e^2,\qquad\text{volume element }x^2dx ,\]
+up to a constant factor. Such a $\rho$ is smooth if $c$ and $e$ are smooth functions of $x$ up to $x=1$ and $e(1)=0$. The frame rotates with the rates $\kappa$, $\eta$, where $\kappa^2=1/(4x^3(x-1))$ and $\eta^2=(x-1)/x^3$, and the sectional curvatures are $x^{-3}$ for the planes $(\tau,x)$, $(\theta,\varphi)$ and $-\frac12x^{-3}$ for the others. With $'=d/dx$ this gives
+\begin{equation}\label{L}\begin{aligned}
+(L\rho)_c&=\frac{(x(x-1)c')'}{x^2}+\frac{4c}{x^3}-\frac{2(x-1)}{x^3}(2c+e),\\
+(L\rho)_e&=\frac{(x(x-1)e')'}{x^2}-\frac{2e}{x^3}-\frac e{x^3(x-1)}-\frac{2(x-1)}{x^3}(2c+e).
+\end{aligned}\end{equation}
+By \eqref{ric} the perturbation of the Ricci tensor is, up to a factor, of this form with
+\[c=(b-\sigma)/x^3,\qquad e=\sigma/x^3 .\]
+The first equation \eqref{l1} is then $\dv\rho=0$, and together with the second one it is equivalent to $\dv\rho=0$, $L\rho=\mu\rho$. This is the linearisation of the field equation, which for $R=0$ is $\Box R_{ab}+2R_{acbd}R^{cd}=m^2R_{ab}$ to first order in $R_{ab}$. From \eqref{L}, with an integration by parts,
+\begin{equation}\label{form}\pr{\rho,L\rho}=\int_1^\infty\!\Bigl[\frac4x(4c^2-e^2)-x(x-1)(4c'^2+2e'^2)-\frac{2e^2}{x(x-1)}-\frac{4(x-1)}x(2c+e)^2\Bigr]dx .\end{equation}
+
+\begin{lemma}\label{one} {\rm(a)} Let $\rho\in V$ be smooth and exponentially decaying. If $c(\frac32)=0$, then $\pr{\rho,L\rho}\le0$. {\rm(b)} $A(\mu)=0$ for at most one $\mu>0$.\end{lemma}
+\begin{proof} (a) Let $y=x-1$. We omit the term with $e'^2$ and take at each $x$ the largest value over $e$. The terms with $e$ are $-16\frac yx\,c\,e-\frac{4y^2+4y+2}{xy}\,e^2$, with the maximum $\frac{32y^3c^2}{x(2y^2+2y+1)}$. The other terms with $c^2$ are $\frac{16(1-y)}x\,c^2$. Since $(1-y)(2y^2+2y+1)+2y^3=1+y=x$, the sum is $16c^2/(2y^2+2y+1)$. With $\omega=2x-1$ this is
+\[\pr{\rho,L\rho}\le2\int_1^\infty\Bigl[\frac{8c^2}{\omega^2+1}-(\omega^2-1)\Bigl(\frac{dc}{d\omega}\Bigr)^2\Bigr]d\omega .\]
+The light ring $x=\frac32$ is $\omega=2$, and there $c=0$. For a positive function $g$ on an interval, $c=g\cdot(c/g)$ and integration by parts give
+\[\int(\omega^2-1)\,c_\omega^2\,d\omega\ \ge\ \int c^2\,\frac{-\bigl((\omega^2-1)\,g_\omega\bigr)_\omega}g\,d\omega ,\]
+if the boundary terms $(\omega^2-1)g_\omega c^2/g$ vanish. On $(1,2)$ take $g=2/\omega-1$. The fraction is $4\omega^{-3}/g$, and it is at least $8/(\omega^2+1)$ because $\omega^2+1-2\omega^2(2-\omega)=(\omega-1)^2(2\omega+1)\ge0$. On $(2,\infty)$ take $g=1-4/\omega^2$. The fraction is $8(\omega^2-3)\omega^{-4}/g$, and it is at least $8/(\omega^2+1)$ because $(\omega^2-3)(\omega^2+1)-\omega^2(\omega^2-4)=2\omega^2-3>0$. The boundary terms vanish: at $\omega=1$ because of the factor $\omega^2-1$, at $\omega=2$ because $c$ vanishes there and $g$ has a simple zero, at infinity because $c$ decays.
+
+(b) For two such values $\mu_1\ne\mu_2$ the regular decaying solutions give smooth, exponentially decaying tensors $\rho_1,\rho_2\in V$ with $L\rho_i=\mu_i\rho_i$. They are orthogonal, since $L$ is symmetric. So $\pr{\rho,L\rho}>0$ for every non-zero combination $\rho$ of them. But some non-zero combination has $c(\frac32)=0$. This contradicts (a).\end{proof}
+
+\begin{proposition}\label{thr} There is exactly one $\mu_*>0$ with $A(\mu_*)=0$; $A>0$ on $[\frac{16}{27},\mu_*)$ and $A<0$ on $(\mu_*,\infty)$. Moreover
+\[\frac{6319}{8256}\le\mu_*\le\frac{697360}{903617}.\]\end{proposition}
+\begin{proof} By Lemma~\ref{signs} the continuous function $A$ is positive at $\frac{16}{27}$ and negative on $[2,\infty)$. With Lemma~\ref{one} this gives the first sentence.
+
+\emph{Spectrum.} $L$ is self-adjoint, and it maps $V$ into itself because it commutes with isometries and with the trace. Since the curvature is bounded and tends to $0$ at infinity and $\Box\le0$, the spectrum of $L$ on $V$ in $(0,\infty)$ consists of eigenvalues. Let $L\rho=\mu\rho$, $\mu>0$, $0\ne\rho\in V$. Then $\rho$ is smooth. On a Ricci-flat manifold $\dv L\rho=\Box\dv\rho$, so $\chi=\dv\rho$ satisfies $\Box\chi=\mu\chi$, and as $\chi$ is square integrable, $-\|\nabla\chi\|^2=\mu\|\chi\|^2$ and $\chi=0$. So $\rho$ comes from a regular solution of \eqref{l1} which does not grow, and $\mu=\mu_*$. Hence the spectrum of $L$ on $V$ lies in $(-\infty,0]\cup\{\mu_*\}$, and $\mu_*$ is in it. So $L\le\mu_*$ and $L(L-\mu_*)\ge0$, and for every $\phi\in V$ in the domain of $L$ with $\pr{\phi,L\phi}>0$
+\begin{equation}\label{quot}\frac{\pr{\phi,L\phi}}{\pr{\phi,\phi}}\ \le\ \mu_*\ \le\ \frac{\pr{L\phi,L\phi}}{\pr{\phi,L\phi}} .\end{equation}
+
+\emph{Trial tensor.} The following tensor is smooth, and its decay is sufficient. Take $c=9x^{-4}-4x^{-5}$ and $e=-2(x-1)x^{-4}$. By \eqref{L}
+\[(L\phi)_c=4x^{-5}+64x^{-6}-132x^{-7}+68x^{-8},\qquad(L\phi)_e=-8x^{-5}+2x^{-6}+22x^{-7}-16x^{-8},\]
+\[\pr{\phi,\phi}=\frac{2752}{105},\qquad\pr{\phi,L\phi}=\frac{6319}{315},\qquad\pr{L\phi,L\phi}=\frac{139472}{9009}.\qedhere\]\end{proof}
+This proves Theorem~\ref{B}(i), with $p_*=\sqrt{\mu_*}$; note that $0.8748^2<6319/8256$ and $697360/903617<0.8785^2$. For later use we collect:
+\begin{equation}\label{use}\begin{aligned}&\text{if }\mu>\mu_*,\text{ there is $x_0$ with $b(x_0)<0$ and $\sigma<0$ on $(1,x_0]$;}\\&\text{if }\mu<\mu_*,\text{ there is $x_0$ with $\sigma(x_0)>0$ and $b>0$ on $[1,x_0]$.}\end{aligned}\end{equation}
+This is Lemma~\ref{signs}(a) for $\mu>\frac{16}{27}$ and Lemma~\ref{signs}(b) for $\mu\le\frac{16}{27}$.
+
+\emph{Remark (sharper bounds).} Trial tensors with more terms can be evaluated in exact rational arithmetic. Let $c=\sum_{i=0}^7c_ix^{-2-i}$ and $e=(x-1)\sum_{i=0}^6e_ix^{-3-i}$. The left side of \eqref{quot} with
+\begin{align*}(c_i)&=(3,-1,-2931,31676,-81335,100000,-61201,14986),\\(e_i)&=(-6,266,-1340,-6300,20890,-21668,7719)\end{align*}
+and the right side with
+\begin{align*}(c_i)&=(-421,7566,-42000,70465,-65710,32437,-6429,-135),\\(e_i)&=(404,-7178,42810,-90464,100000,-57622,13674)\end{align*}
+give $0.876154<p_*<0.876163$. This uses a program (see the end) and nothing else depends on it.
+
+\section{Proof of Theorem \ref{B}}
+Fix $\rh$ and consider the solutions of Lemma~\ref{hor} for all $d$. By \eqref{ric} $R_{ab}\ne0$ if $d\ne0$, and $\rh f'(\rh)=\dot f=1+d$.
+
+\emph{The case $m\rh>p_*$.} Let $d\in(0,\infty)$. Let $U_B$ be the set of $d$ for which the solution leaves the region $B<0<Q$ through $B=0$, and $U_Q$ the set for which it leaves through $Q=0$. By Lemma~\ref{up}(i) and Lemma~\ref{hor} both sets are open, and they are disjoint.
+
+\emph{$U_B$ contains all small $d$.} For $d\to0$, $(E,Q)/d$ converges, uniformly on compact intervals from the horizon on and with its derivatives, to the regular solution of the linear problem with $b(1)<0$. By \eqref{use}, with the signs reversed, for small $d$ there is a point with $B>0$ such that $Q>0$ from the horizon up to there.
+
+\emph{$U_Q$ contains all large $d$.} Let $\eps=1/q(0)=1/(6+6d)$, $z=\eps\rho$, $H=\eps\cH$ and $q=\hat q/\eps$. The equations and the data at $\rho=0$ are analytic in $\eps$ up to $\eps=0$, and for $\eps=0$ they are
+\[\hat q_{\rho\rho}=0,\quad \cH_{\rho\rho}=\hat q,\quad(\cH r_\rho)_\rho=-\tfr16\hat q\,r;\qquad \cH=0,\ \cH_\rho=-1,\ \hat q=1,\ \hat q_\rho=-\tfr12,\ r=\rh .\]
+With $\tau=1-\frac12\rho$ the solution is $\hat q=\tau$, $\cH_\rho=-\tau^2$, $\cH=-\frac23(1-\tau^3)$, and $r=\rh X(\tau)$ with $((1-\tau^3)X_\tau)_\tau=\tau X$, $X(1)=1$, regular at $\tau=1$. For $0\le\tau<1$ we have $(1-\tau^3)X_\tau=-\int_\tau^1\tau X\,d\tau<0$, and at $\tau=0$ the equation gives $X_{\tau\tau}=0$. Now $s$ is a positive multiple of $-X_\tau/X^2$, and its derivative in $\rho$ is a positive multiple of $X_{\tau\tau}/X^2-2X_\tau^2/X^3$, which is negative at $\tau=0$, and so also at some small $\tau_0>0$. By \eqref{i1} $Q<0$ there, while $H'<0$ from the horizon up to there. For small $\eps$ the same holds for the full solution. So it has left the region while $H'<0$, and by Lemma~\ref{up}(i) it has left it through $Q=0$.
+
+As $(0,\infty)$ is connected, there is a $d>0$ that is in neither set. By Lemma~\ref{up}(ii) and Lemma~\ref{decay} its solution is a black hole as claimed.
+
+\emph{The case $m\rh<p_*$.} Let $d\in(-1,0)$. Let $V_Q$ be the set of $d$ for which the solution reaches $Q=0$ with $s>0$, $B>0$, $Q<0$ before. Let $V_\cE$ be the set of $d$ for which there is a $z_0>0$ such that $s>0$ and $Q<0$ on $(0,z_0]$ and at $z_0$ the solution is in $\cE$ or $B<0$. $V_\cE$ is open, and $V_Q$ is open by Lemma~\ref{down}(ii). They are disjoint: by Lemma~\ref{down}(i) a solution that was in $\cE$ does not reach $Q=0$ while $s>0$.
+
+\emph{$V_Q$ contains all small $|d|$.} $(E,Q)/|d|$ converges to the linear solution with $b(1)>0$. By \eqref{use}, for small $|d|$ there is a point with $Q>0$ such that $B>0$ and $s>0$ up to there. $Q<0$ just after the horizon, so $Q$ has a first zero before that point.
+
+\emph{$V_\cE$ contains all $d$ close to $-1$.} For $d=-1$ the data are $q=0$, $H'=-1$, $p=-6\rh^2$. So there is a small $z_0>0$ such that for all $d$ close to $-1$ we have $q<0$, $p<0$, $H'<0$ at $z_0$, and $B>0$, $Q<0$ on $(0,z_0]$. If $s>0$ on $(0,z_0]$, then $d\in V_\cE$. If not, then by Lemma~\ref{down}(iii) the solution was in $\cE$ before the first zero of $s$, and again $d\in V_\cE$.
+
+So there is a $d\in(-1,0)$ that is in neither set. As long as $s>0$ and $Q<0$, its solution has $B\ge0$ and is not in $\cE$, so $B>0$ by Lemma~\ref{down}(iv). It does not reach $s=0$ by Lemma~\ref{down}(iii), and it does not reach $Q=0$, since then $d$ would be in $V_Q$. By Lemma~\ref{down}(v) and Lemma~\ref{decay} it is a black hole as claimed.\hfill$\square$
+
+\section{Numbers}
+These values are from floating point calculations and are not used in the proofs. Here $d=\rh f'(\rh)-1$, and $r_{\rm L}$ is the radius of the light ring. The masses are read off at a finite radius.
+\begin{center}\small\begin{tabular}{l|rrrrr}
+$m\rh$&0.5&0.87&0.88&1&1.5\\\hline
+$d$&$-0.783832$&$-0.016773$&$0.010517$&$0.363302$&$2.328318$\\
+$2M/\rh$&2.48&1.022&0.986&0.551&$-1.59$\\
+$r_{\rm L}/\rh$&2.474&1.505&1.498&1.438&1.355
+\end{tabular}\end{center}
+At $m\rh=1$ our value of $d$ agrees with the certified value $0.36330187862793$ of \cite{GJ} to $10^{-10}$. In all cases that we computed, the way in which the solution leaves the regions of Section~\ref{reg} changes only once as a function of $d$, as if the second black hole were unique. We have no proof of this.
+
+\section*{Programs}
+The proofs do not depend on programs; only the sharper bounds in the remark of Section~\ref{lin} do. The folder \texttt{programs} of
+\begin{center}\url{https://github.com/arhancanli/quantavane-quadratic-gravity-black-holes}\end{center}
+contains four short ones. The first evaluates \eqref{quot} for the three trial tensors in exact rational arithmetic. The second does the same with an operator $L$ that is built separately from the frame and the curvature, and with quadrature. The third checks \eqref{ric}--\eqref{d3}, Lemma~\ref{corner}(a), the equation of $v$ in Lemma~\ref{decay}, and the relation between \eqref{l1} and \eqref{L}, exactly on random solutions. The fourth is the shooting calculation behind the table. Each contains a control, that is, a wrong statement that it has to reject.
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{Al} B.~Allen, Euclidean Schwarzschild negative mode, Phys.\ Rev.\ D 30 (1984) 1153--1157.
+\bibitem{Co} S.~C.~Collingbourne, The Gregory--Laflamme instability of the Schwarzschild black string exterior, J.\ Math.\ Phys.\ 62 (2021) 032502, arXiv:2007.08441.
+\bibitem{FS} B.~Fiedler, R.~Schimming, Singularity-free static centrally symmetric solutions of some fourth order gravitational field equations, Astron.\ Nachr.\ 304 (1983) 221--229.
+\bibitem{GJ} K.~Goldstein, V.~Jejjala, A computer assisted existence proof for a non-Schwarzschild black hole in Einstein--Weyl gravity, arXiv:2609.21797 (version 2, October 2026).
+\bibitem{GM} K.~Goldstein, J.~J.~Mashiyane, Ineffective higher derivative black hole hair, Phys.\ Rev.\ D 97 (2018) 024015, arXiv:1703.02803.
+\bibitem{GL} R.~Gregory, R.~Laflamme, Black strings and $p$-branes are unstable, Phys.\ Rev.\ Lett.\ 70 (1993) 2837--2840, arXiv:hep-th/9301052.
+\bibitem{GPY} D.~J.~Gross, M.~J.~Perry, L.~G.~Yaffe, Instability of flat space at finite temperature, Phys.\ Rev.\ D 25 (1982) 330--355.
+\bibitem{HZ} A.~Held, J.~Zhang, Instability of spherically-symmetric black holes in quadratic gravity, Phys.\ Rev.\ D 107 (2023) 064060, arXiv:2209.01867.
+\bibitem{Ho} B.~Holdom, On the fate of singularities and horizons in higher derivative gravity, Phys.\ Rev.\ D 66 (2002) 084010, arXiv:hep-th/0206219.
+\bibitem{Ko} B.~Kol, The power of action: ``the'' derivation of the black hole negative mode, Phys.\ Rev.\ D 77 (2008) 044039, arXiv:hep-th/0608001.
+\bibitem{LPZ} Q.~Lai, Y.-S.~Piao, J.~Zhang, Polar quasinormal modes and quasibound states of black holes in quadratic gravity, arXiv:2612.10236.
+\bibitem{L1} H.~L\"u, A.~Perkins, C.~N.~Pope, K.~S.~Stelle, Black holes in higher-derivative gravity, Phys.\ Rev.\ Lett.\ 114 (2015) 171601, arXiv:1502.01028.
+\bibitem{L2} H.~L\"u, A.~Perkins, C.~N.~Pope, K.~S.~Stelle, Spherically symmetric solutions in higher-derivative gravity, Phys.\ Rev.\ D 92 (2015) 124019, arXiv:1508.00010.
+\bibitem{L3} H.~L\"u, A.~Perkins, C.~N.~Pope, K.~S.~Stelle, Lichnerowicz modes and black hole families in Ricci quadratic gravity, Phys.\ Rev.\ D 96 (2017) 046006, arXiv:1704.05493.
+\bibitem{Ne} W.~Nelson, Static solutions for fourth order gravity, Phys.\ Rev.\ D 82 (2010) 104026, arXiv:1010.3986.
+\bibitem{Pa} R.~S.~Palais, The principle of symmetric criticality, Comm.\ Math.\ Phys.\ 69 (1979) 19--30.
+\bibitem{Pe} A.~Perkins, Static spherically symmetric solutions in higher derivative gravity, PhD thesis, Imperial College London, 2016, doi:10.25560/44072.
+\bibitem{PSPP} J.~Podolsk\'y, R.~\v{S}varc, V.~Pravda, A.~Pravdov\'a, Explicit black hole solutions in higher-derivative gravity, Phys.\ Rev.\ D 98 (2018) 021502, arXiv:1806.08209.
+\bibitem{Re} H.~S.~Reall, Classical and thermodynamic stability of black branes, Phys.\ Rev.\ D 64 (2001) 044005, arXiv:hep-th/0104071.
+\bibitem{Sc} H.-J.~Schmidt, On static spherically symmetric solutions of the Bach--Einstein gravitational field equations, Astron.\ Nachr.\ 306 (1985) 67--70, arXiv:gr-qc/0105107.
+\bibitem{ScA} H.-J.~Schmidt, On static asymptotically flat solutions of fourth order gravitational field equations, Ann.\ Phys.\ (Leipzig) 44 (1987) 361--370.
+\bibitem{ScL} H.-J.~Schmidt, Lectures on mathematical cosmology, arXiv:gr-qc/0407095 (2004).
+\bibitem{SZ} S.~Silveravalle, A.~Zuccotti, Phase diagram of Einstein--Weyl gravity, Phys.\ Rev.\ D 107 (2023) 064029, arXiv:2210.13877.
+\bibitem{St1} K.~S.~Stelle, Renormalization of higher-derivative quantum gravity, Phys.\ Rev.\ D 16 (1977) 953--969.
+\bibitem{St2} K.~S.~Stelle, Classical gravity with higher derivatives, Gen.\ Rel.\ Grav.\ 9 (1978) 353--371.
+\bibitem{Wh} B.~Whitt, The stability of Schwarzschild black holes in fourth order gravity, Phys.\ Rev.\ D 32 (1985) 379.
+\end{thebibliography}
+\end{document}
