@@ -1,7 +1,8 @@
 Programs for "Black holes of quadratic gravity at every horizon radius but one, and the absence of particle-like vacuum solutions"
-(Arhan Canli, Quantavane), version 1.0
+(Arhan Canli, Quantavane), version 1.1
 
-Python 3.9 or newer, no other packages. Run everything inside this folder. Each program needs about one second or less.
+Programs 1 to 4: Python 3.9 or newer, no other packages. Run them inside this folder. Each needs about one second or less.
+Programs 5 and 6 are in the subfolder wormhole and are described below.
 The last line is RESULT ALL CHECKS PASSED, or the number of checks that did not pass and an exit code different from zero.
 ./run_and_check.sh python3 PROGRAM runs a program and fails unless this line is there and every check passed.
 Equation and lemma numbers are those of the paper.
@@ -19,4 +20,29 @@ Equation and lemma numbers are those of the paper.
                         Section 7, the threshold, and the value at m r_h = 1 published in arXiv:2609.21797. Control: a wrong factor in equation (3).
 
 What a program proves and what it does not: program 1 is a proof of the sharper bounds, given Lemma 9 and (18). Programs 2 and 4 are numerical tests.
-Program 3 tests identities at random points; the paper proves them by calculation. The theorems do not depend on any program.
+Program 3 tests identities at random points; the paper proves them by calculation. Theorems 1 and 2 do not depend on any program.
+
+The subfolder wormhole (new in version 1.1): the two programs of Lemma 12, on which Theorem 11 depends. Run them inside that folder.
+
+5. wormhole/first.py    needs python-flint (python3 -m pip install python-flint==0.9.0), about one second:   ./run_and_check.sh python3 first.py all
+6. wormhole/second.py   standard library only, about 12 seconds:                                           ./run_and_check.sh python3 second.py all
+
+Statement that both check, for the solutions with the data (20) at z = 0, in units with m = 1:
+(A) for every q0 in [31/20, 313/200]: q > 0 and H < 0 for 0 <= z <= 7/4, and at z = 7/4 also B > 0, Q < 0, H' < 0;
+(B) for q0 = 31/20: q > 0 and H < 0 up to z = 77/16, Q < 0 from 7/4 to 77/16, and B < 0 at 77/16;
+(C) for q0 = 313/200: q > 0 and H < 0 up to z = 17/4, B > 0 from 7/4 to 17/4, and Q > 0 at 17/4.
+The printed values of z in (B) and (C) are 4.8125 = 77/16 and 4.25 = 17/4.
+
+                        first.py                                          second.py
+numbers                 balls of the library Arb (python-flint)           own intervals of integers, rounded outwards
+unknowns                r and H, equations of order two and four          r, s, h, G, q, p, system of first order
+method                  Taylor polynomials of order 22                    Taylor polynomials of order 18
+step                    1/8 in (A), 1/16 in (B) and (C)                   1/16
+parts of the q0 range   16                                                64
+Q and B inside a step   mean value form on 24 parts                       Taylor series of Q and B on 16 parts
+
+On every step both find a box W with Y + [0,h] F(W) inside W; so the solution exists on the step and stays in W, and the remainder of the
+Taylor formula is computed on W. Controls in both: (B) with q0 = 313/200 and (C) with q0 = 31/20 must be rejected.
+"NOT certified" means that an enclosure was too wide or that the statement is false; the programs do not decide between the two.
+The continuity argument that leads from (A), (B), (C) to the wormhole is in Section 8 of the paper. The programs give no enclosure of the
+wormhole itself, only of its parameter q0 and of the radius of the throat.

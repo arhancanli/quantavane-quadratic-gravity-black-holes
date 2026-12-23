@@ -1,6 +1,6 @@
 # Black holes of quadratic gravity at every horizon radius but one, and the absence of particle-like vacuum solutions
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Quadratic gravity adds the squares of the curvature to the action of general relativity: γR − αC² + βR², with C the Weyl tensor. The theory has a massive spin-2 field of mass m, m² = γ/(2α). The paper is about static, spherically symmetric solutions without matter and without cosmological constant, for α, γ > 0 and β ≥ 0 (no tachyons).
 
@@ -13,10 +13,12 @@ Quadratic gravity adds the squares of the curvature to the action of general rel
 
 A regular centre means that the metric is C² there. Asymptotically flat means that the area radius goes to infinity, the length of its gradient tends to 1, and g_tt tends to a non-zero constant. No rates are assumed.
 
-The proofs need no computer calculation. With a longer calculation in rational arithmetic (a program) one gets 0.876154 < p\* < 0.876163.
+**Theorem 11 (computer-assisted, new in version 1.1).** The theory has a static, spherical vacuum wormhole: a solution without horizon, symmetric under reflection, with two asymptotically flat ends of the same positive mass M. Its throat radius r₀ satisfies 0.5625 < m·r₀ < 0.5636, and M > r₀/3. It has R = 0, so it solves the theory for every β.
+
+The proofs of Theorems 1 and 2 need no computer calculation. Theorem 11 needs one: two programs check a finite list of inequalities with interval arithmetic, and the rest of its proof is by hand. With a longer calculation in rational arithmetic (a program) one gets 0.876154 < p\* < 0.876163.
 
 ## The idea
-The Ricci tensor of such a solution is given by two functions B and Q. Once they have the same sign outside the light ring, the solution runs away in one of two opposite ways. If neither happens, the massive field has to decay, and the solution is asymptotically flat. Both ways of running away are open conditions. So between a parameter at the horizon that leads to one of them and a parameter that leads to the other there is one that leads to neither. The linear problem on Schwarzschild tells which way comes first, and this changes at p\*.
+The Ricci tensor of such a solution is given by two functions B and Q. Once they have the same sign outside the light ring, the solution runs away in one of two opposite ways. If neither happens, the massive field has to decay, and the solution is asymptotically flat. Both ways of running away are open conditions. So between a parameter at the horizon that leads to one of them and a parameter that leads to the other there is one that leads to neither. The linear problem on Schwarzschild tells which way comes first, and this changes at p\*. For the wormhole the parameter is a number at the throat, and interval arithmetic shows that its two end values run away in the two opposite ways.
 
 ## What was known
 - H. Lü, A. Perkins, C. N. Pope and K. S. Stelle found these black holes **numerically** in 2015 ([arXiv:1502.01028](https://arxiv.org/abs/1502.01028), [arXiv:1508.00010](https://arxiv.org/abs/1508.00010)), above 0.876. The branch below is in Perkins' thesis (Imperial College London, 2016), in Goldstein and Mashiyane ([arXiv:1703.02803](https://arxiv.org/abs/1703.02803)) and in [arXiv:1704.05493](https://arxiv.org/abs/1704.05493).
@@ -24,17 +26,18 @@ The Ricci tensor of such a solution is given by two functions B and Q. Once they
 - The static mode was noted by B. Whitt in 1985, as described in Perkins' thesis, which also proves that there is no mode for m·r_h > 0.894. According to [arXiv:1704.05493](https://arxiv.org/abs/1704.05493) and to B. Kol ([arXiv:hep-th/0608001](https://arxiv.org/abs/hep-th/0608001)) it is the negative mode of Gross, Perry and Yaffe (1982), and there is only one. We do not claim that part (i) is new.
 - That R = 0 follows from the trace of the field equations (W. Nelson, [arXiv:1010.3986](https://arxiv.org/abs/1010.3986), and Lü et al.).
 - For a regular centre and β = 0, H.-J. Schmidt **proved** in 1985 that there is no other solution near Minkowski space ([arXiv:gr-qc/0105107](https://arxiv.org/abs/gr-qc/0105107)), and left open whether one exists further away. Theorem 1 answers this question. Counting parameters and numerical work also suggested the result ([arXiv:1508.00010](https://arxiv.org/abs/1508.00010), [arXiv:2210.13877](https://arxiv.org/abs/2210.13877)).
+- Lü et al. also found the wormhole **numerically** ([arXiv:1508.00010](https://arxiv.org/abs/1508.00010), Section 9.2), and Silveravalle and Zuccotti give its mass, about 0.61 in units with m = 1 ([arXiv:2210.13877](https://arxiv.org/abs/2210.13877)). The first text gives the mass a negative sign; Theorem 11 gives a positive one. Perkins' thesis (p. 88) quotes r₀ ≈ 0.577198 for m = 1, which is outside our interval, and we do not know the reason for the difference.
 - The form of the equations is due to Podolský, Švarc, Pravda and Pravdová ([arXiv:1806.08209](https://arxiv.org/abs/1806.08209)).
 
-We have not found an earlier proof of Theorem 1 beyond a neighbourhood of Minkowski space, or of Theorem 2 (ii) beyond a neighbourhood of m·r_h = 1. Section 1.3 of the paper lists where we searched and what we did not open.
+We have not found an earlier proof of Theorem 1 beyond a neighbourhood of Minkowski space, or of Theorem 2 (ii) beyond a neighbourhood of m·r_h = 1, or of Theorem 11. Sections 1.3 and 8 of the paper list where we searched and what we did not open.
 
 ## Limits
-- Open: uniqueness of the second black hole for a given radius, continuity in the radius, the case m·r_h = p\*, stability, and the sign of the mass for large radius (negative in numerical work).
-- Static and spherical solutions only, no cosmological constant, no matter. Nothing is proved about wormholes.
+- Open: uniqueness of the second black hole for a given radius and of the wormhole, continuity in the radius, the case m·r_h = p\*, stability, and the sign of the mass for large radius (negative in numerical work).
+- Static and spherical solutions only, no cosmological constant, no matter. Theorem 11 is about one wormhole; it says nothing about others. It is a statement about the classical equations, not a prediction that wormholes exist.
 - The massive spin-2 field is a ghost: its kinetic term has the wrong sign. These are results about the classical field equations. Without a further idea the theory is not an acceptable quantum theory.
 
 ## Programs
-The theorems do not depend on them; the sharper bounds for p\* do. Python 3.9 or newer without other packages, about one second or less each. Every program ends with the line `RESULT ALL CHECKS PASSED` or with an error. Details are in `programs/README.txt`.
+Theorems 1 and 2 do not depend on them; the sharper bounds for p\* and Theorem 11 do. The first four need Python 3.9 or newer without other packages, about one second or less each. Every program ends with the line `RESULT ALL CHECKS PASSED` or with an error. Details are in `programs/README.txt`.
 
 | Program | What it does |
 |---|---|
@@ -42,6 +45,8 @@ The theorems do not depend on them; the sharper bounds for p\* do. Python 3.9 or
 | `threshold_second.py` | the same bounds with a separately built operator and quadrature |
 | `identities.py` | the equations of the paper on random solutions, exact rational arithmetic |
 | `shooting.py` | numerical solutions: the table of the paper, the sides of p\*, comparison with the published value at m·r_h = 1 |
+| `wormhole/first.py` | the inequalities for Theorem 11 (Lemma 12), ball arithmetic; needs `python-flint` (tested with 0.9.0), about one second |
+| `wormhole/second.py` | the same inequalities with other unknowns and its own interval arithmetic, standard library only, about 12 seconds |
 
 ## Status
 Not peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.

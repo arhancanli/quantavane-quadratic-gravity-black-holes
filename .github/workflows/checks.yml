@@ -28,3 +28,33 @@ jobs:
         run: ./run_and_check.sh python3 identities.py
       - name: Numerical solutions
         run: ./run_and_check.sh python3 shooting.py
+  # The two programs of Lemma 12 (wormhole). They are independent of each other. Each must certify all parts and reject both controls.
+  wormhole_first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs/wormhole
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet python-flint==0.9.0
+      - name: Wormhole, first program (ball arithmetic)
+        run: ./run_and_check.sh python3 first.py all
+  wormhole_second:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs/wormhole
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wormhole, second program (integer intervals)
+        run: ./run_and_check.sh python3 second.py all
