@@ -78,3 +78,18 @@ jobs:
         run: ./run_and_check.sh python3 cubic_first.py
       - name: The two integrals, second program (integer intervals)
         run: ./run_and_check.sh python3 cubic_second.py
+  # The program of version 2.1 (Theorem 24).
+  horizon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs/horizon
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: The formulas in the proof of the lower bound at the horizon, exact
+        run: ./run_and_check.sh python3 horizon_identities.py

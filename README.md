@@ -1,6 +1,6 @@
 # Black holes of quadratic gravity at every horizon radius but one, and the absence of particle-like vacuum solutions
 
-**Arhan Canli** (Quantavane). Preprint, version 2.0, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 2.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Quadratic gravity adds the squares of the curvature to the action of general relativity: γR − αC² + βR², with C the Weyl tensor. The theory has a massive spin-2 field of mass m, m² = γ/(2α). The paper is about static, spherically symmetric solutions without matter and without cosmological constant, for α, γ > 0 and β ≥ 0 (no tachyons), and about growing linear modes of the black holes among them.
 
@@ -15,21 +15,24 @@ A regular centre means that the metric is C² there. Asymptotically flat means t
 
 **Theorem 11 (computer-assisted, new in version 1.1).** The theory has a static, spherical vacuum wormhole: a solution without horizon, symmetric under reflection, with two asymptotically flat ends of the same positive mass M. Its throat radius r₀ satisfies 0.5625 < m·r₀ < 0.5636, and M > r₀/3. It has R = 0, so it solves the theory for every β.
 
-### New in version 2.0: growing modes
+### New in version 2.1: a lower bound at the horizon
+**Theorem 24.** Every asymptotically flat, static, spherical black hole with R = 0 other than Schwarzschild satisfies r_h f′(r_h) > m²·r_h²/2, where f = |∇r|², for every horizon radius r_h. In particular, for m·r_h ≥ √2 there is none with r_h f′(r_h) ≤ 1. (Schwarzschild has r_h f′(r_h) = 1.) The proof needs no computer.
+
+Version 2.0 had a weaker statement under this number: for m²·r_h² ≥ 2 + √3 (m·r_h ≥ 1.932) there is no such black hole with 0 < r_h f′(r_h) < 1 and 4f < m²r² everywhere, for example with f ≤ 1. The hypothesis on f is not needed any more, and 1.932 becomes √2 ≈ 1.414. The bound does not say how many black holes there are for a given radius; uniqueness is open.
+
+### Added in version 2.0: growing modes
 A growing mode is a solution e^(λt) × (functions of r) × (a spherical harmonic of degree ℓ), Re λ > 0, of the linearised equations that is smooth at the future horizon, tends to 0 at infinity and is not a change of coordinates.
 
 **Theorem 13.** Schwarzschild has a growing mode if and only if m·r_h < p\*, the number of Theorem 2. Then there is exactly one, it is spherically symmetric, and λ is real. There is none with ℓ ≥ 1 for any m. In the same way the black string of five-dimensional general relativity has a growing mode with wave number k if and only if 0 < |k|·r_h < p\*. The proof needs no computer.
 
 **Theorem 21 (computer-assisted).** Near p\* the second family is an analytic curve through Schwarzschild. Its black holes have exactly one growing *spherical* mode for m·r_h < p\* and none for m·r_h > p\*. **This says nothing about their non-spherical modes.** Q. Lai, Y.-S. Piao and J. Zhang ([arXiv:2612.10236](https://arxiv.org/abs/2612.10236)) find numerically that they have growing quadrupole modes in an interval of m·r_h that begins near 1.005, and also in a range below p\*. So the second family should not be called stable above p\*.
 
-**Theorem 24.** For m²·r_h² ≥ 2 + √3 (m·r_h ≥ 1.932) there is no asymptotically flat, static, spherical black hole with R = 0, 0 < r_h f′(r_h) < 1 and f ≤ 1.
-
-These are statements about modes, not bounds for general solutions of the linearised equations, and nothing is proved about the non-linear evolution. The certified value is 0.876160402033 < p\* < 0.876160402034.
+Theorems 13 and 21 are statements about modes, not bounds for general solutions of the linearised equations, and nothing is proved about the non-linear evolution. The certified value is 0.876160402033 < p\* < 0.876160402034.
 
 The proofs of Theorems 1 and 2 need no computer calculation. Theorem 11 needs one: two programs check a finite list of inequalities with interval arithmetic, and the rest of its proof is by hand. With a longer calculation in rational arithmetic (a program) one gets 0.876154 < p\* < 0.876163.
 
 ## The idea
-The Ricci tensor of such a solution is given by two functions B and Q. Once they have the same sign outside the light ring, the solution runs away in one of two opposite ways. If neither happens, the massive field has to decay, and the solution is asymptotically flat. Both ways of running away are open conditions. So between a parameter at the horizon that leads to one of them and a parameter that leads to the other there is one that leads to neither. The linear problem on Schwarzschild tells which way comes first, and this changes at p\*. For the wormhole the parameter is a number at the throat, and interval arithmetic shows that its two end values run away in the two opposite ways.
+The Ricci tensor of such a solution is given by two functions B and Q. Once they have the same sign outside the light ring, the solution runs away in one of two opposite ways. If neither happens, the massive field has to decay, and the solution is asymptotically flat. Both ways of running away are open conditions. So between a parameter at the horizon that leads to one of them and a parameter that leads to the other there is one that leads to neither. The linear problem on Schwarzschild tells which way comes first, and this changes at p\*. The lower bound of Theorem 24 comes from a combination of the metric functions that is zero on Schwarzschild and tends to zero at infinity. If the bound were violated, this combination would move away from zero as long as B and Q have opposite signs; so B and Q would have to get the same sign, and the solution would run away. (For small r_h f′(r_h) the proof uses a direct estimate instead.) For the wormhole the parameter is a number at the throat, and interval arithmetic shows that its two end values run away in the two opposite ways.
 
 ## What was known
 - H. Lü, A. Perkins, C. N. Pope and K. S. Stelle found these black holes **numerically** in 2015 ([arXiv:1502.01028](https://arxiv.org/abs/1502.01028), [arXiv:1508.00010](https://arxiv.org/abs/1508.00010)), above 0.876. The branch below is in Perkins' thesis (Imperial College London, 2016), in Goldstein and Mashiyane ([arXiv:1703.02803](https://arxiv.org/abs/1703.02803)) and in [arXiv:1704.05493](https://arxiv.org/abs/1704.05493).
@@ -47,7 +50,7 @@ The Ricci tensor of such a solution is given by two functions B and Q. Once they
 We have not found an earlier proof of Theorem 1 beyond a neighbourhood of Minkowski space, or of Theorem 2 (ii) beyond a neighbourhood of m·r_h = 1, or of Theorem 11, or of the threshold in Theorem 13 and the absence of other growing modes, or of Theorems 21 and 24. Sections 1.3 and 8 of the paper list where we searched and what we did not open. For the growing modes we could not read S. Collingbourne's review of April 2026 (Int. J. Mod. Phys. A) and the papers of Gross, Perry and Yaffe (1982) and Allen (1984), and of S. Collingbourne's thesis (Cambridge, 2022) we read only the abstract.
 
 ## Limits
-- Open: uniqueness of the second black hole for a given radius and of the wormhole, whether there is a second black hole at m·r_h = p\* (there is none close to Schwarzschild), continuity in the radius away from p\*, growing modes of the second family away from p\* and its non-spherical modes, bounds for general solutions of the linearised equations, and the sign of the mass for large radius (negative in numerical work).
+- Open: uniqueness of the second black hole for a given radius (Theorem 24 is only a bound) and of the wormhole, whether there is a second black hole at m·r_h = p\* (there is none close to Schwarzschild), continuity in the radius away from p\*, growing modes of the second family away from p\* and its non-spherical modes, bounds for general solutions of the linearised equations, and the sign of the mass for large radius (negative in numerical work).
 - Static and spherical solutions only, no cosmological constant, no matter. Theorem 11 is about one wormhole; it says nothing about others. It is a statement about the classical equations, not a prediction that wormholes exist.
 - The massive spin-2 field is a ghost: its kinetic term has the wrong sign. These are results about the classical field equations. Without a further idea the theory is not an acceptable quantum theory.
 
@@ -65,8 +68,10 @@ Theorems 1, 2, 13 and 24 do not depend on them; the sharper bounds for p\* and T
 | `modes/static_positivity.py` | the algebra of Proposition 14, exact rational functions; needs `sympy`, about ten seconds |
 | `modes/cubic_first.py` | Lemma 23: the bracket for p\* and two integrals, ball arithmetic; needs `python-flint`, about one second |
 | `modes/cubic_second.py` | the same with its own interval arithmetic, standard library only, about ten seconds |
+| `horizon/horizon_identities.py` | the formulas in the proof of Theorem 24, exact rational arithmetic, standard library only, under one second |
 
 ## Versions
+- 2.1 (24 December 2026): Theorem 24 in a stronger form with a new proof (Section 12), one new program. Lemma 25 of version 2.0 (a convexity lemma) is no longer needed and is left out. Everything else is unchanged and keeps its number.
 - 2.0 (24 December 2026): growing modes (Theorems 13, 21 and 24, Sections 9 to 12), three programs, new references. The theorem and lemma numbers of version 1.2 are unchanged.
 - 1.2 (24 December 2026): the two references arXiv:2612.13401 and arXiv:2610.24625 are added. The theorems, the proofs and the programs are unchanged.
 - 1.1 (24 December 2026): the wormhole, Theorem 11.
