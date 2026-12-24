@@ -58,3 +58,23 @@ jobs:
           python-version: '3.12'
       - name: Wormhole, second program (integer intervals)
         run: ./run_and_check.sh python3 second.py all
+  # The programs of version 2.0 (growing modes). The two cubic programs are independent of each other.
+  modes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs/modes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet python-flint==0.9.0 sympy==1.13.3
+      - name: Static positivity, exact
+        run: ./run_and_check.sh python3 static_positivity.py
+      - name: The two integrals, first program (ball arithmetic)
+        run: ./run_and_check.sh python3 cubic_first.py
+      - name: The two integrals, second program (integer intervals)
+        run: ./run_and_check.sh python3 cubic_second.py

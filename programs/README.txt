@@ -1,8 +1,8 @@
 Programs for "Black holes of quadratic gravity at every horizon radius but one, and the absence of particle-like vacuum solutions"
-(Arhan Canli, Quantavane), version 1.2
+(Arhan Canli, Quantavane), version 2.0
 
 Programs 1 to 4: Python 3.9 or newer, no other packages. Run them inside this folder. Each needs about one second or less.
-Programs 5 and 6 are in the subfolder wormhole and are described below.
+Programs 5 and 6 are in the subfolder wormhole, programs 7 to 9 in the subfolder modes; they are described below.
 The last line is RESULT ALL CHECKS PASSED, or the number of checks that did not pass and an exit code different from zero.
 ./run_and_check.sh python3 PROGRAM runs a program and fails unless this line is there and every check passed.
 Equation and lemma numbers are those of the paper.
@@ -20,7 +20,7 @@ Equation and lemma numbers are those of the paper.
                         Section 7, the threshold, and the value at m r_h = 1 published in arXiv:2609.21797. Control: a wrong factor in equation (3).
 
 What a program proves and what it does not: program 1 is a proof of the sharper bounds, given Lemma 9 and (18). Programs 2 and 4 are numerical tests.
-Program 3 tests identities at random points; the paper proves them by calculation. Theorems 1 and 2 do not depend on any program.
+Program 3 tests identities at random points; the paper proves them by calculation. Theorems 1, 2, 13 and 24 do not depend on any program.
 
 The subfolder wormhole (new in version 1.1): the two programs of Lemma 12, on which Theorem 11 depends. Run them inside that folder.
 
@@ -46,3 +46,21 @@ Taylor formula is computed on W. Controls in both: (B) with q0 = 313/200 and (C)
 "NOT certified" means that an enclosure was too wide or that the statement is false; the programs do not decide between the two.
 The continuity argument that leads from (A), (B), (C) to the wormhole is in Section 8 of the paper. The programs give no enclosure of the
 wormhole itself, only of its parameter q0 and of the radius of the throat.
+
+The subfolder modes (new in version 2.0). Run the programs inside that folder.
+
+7. modes/static_positivity.py   needs sympy, about ten seconds. The algebra in the proof of Proposition 14 with exact rational functions: the matrix P from the frame
+                                components of grad rho and the sectional curvatures, the leading minors for l >= 2 and their signs on 0 < f < 1 (Sturm), the square
+                                completion for l = 1, the part odd in tau. The proof in the paper can be checked by hand; the program repeats it.
+                                Controls: the criterion for l >= 2 applied to l = 1, a doubled curvature term.
+8. modes/cubic_first.py         needs python-flint, about one second. Lemma 23, on which Theorem 21 depends.
+9. modes/cubic_second.py        standard library only, about ten seconds. The same statement.
+
+Statement of programs 8 and 9: (1) 0.76765705009205 <= mu* <= 0.76765705009215; (2) 0.16049 < I3 < 0.16051; (3) 0.17717 < I2 < 0.17719; (4) -0.73597 < -(2/3) I2/I3 < -0.73595.
+
+                        cubic_first.py                                    cubic_second.py
+numbers                 balls of the library Arb (python-flint)           own intervals of integers, rounded outwards
+unknowns                phi of second order, series of order 60           phi and f phi', system of first order, order 34
+remainder               Cauchy's estimate on a disc                       Picard box on every step
+start at x = 1          power series, bound on a disc                     polynomial, error bounded by its residual
+Controls in both: the bracket shifted by 0.001 and the statement I3 > 0.17 must be rejected.
