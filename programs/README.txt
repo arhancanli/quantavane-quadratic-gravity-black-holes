@@ -1,8 +1,9 @@
 Programs for "Black holes of quadratic gravity at every horizon radius but one, and the absence of particle-like vacuum solutions"
-(Arhan Canli, Quantavane), version 2.1
+(Arhan Canli, Quantavane), version 2.2
 
 Programs 1 to 4: Python 3.9 or newer, no other packages. Run them inside this folder. Each needs about one second or less.
-Programs 5 and 6 are in the subfolder wormhole, programs 7 to 9 in the subfolder modes, program 10 in the subfolder horizon; they are described below.
+Programs 5 and 6 are in the subfolder wormhole, programs 7 to 9 in the subfolder modes, program 10 in the subfolder horizon,
+programs 11 to 13 in the subfolder uniqueness; they are described below.
 The last line is RESULT ALL CHECKS PASSED, or the number of checks that did not pass and an exit code different from zero.
 ./run_and_check.sh python3 PROGRAM runs a program and fails unless this line is there and every check passed.
 Equation and lemma numbers are those of the paper.
@@ -72,3 +73,38 @@ The subfolder horizon (new in version 2.1). Run the program inside that folder.
                                 exact rational arithmetic: Upsilon' = -PQ/(6f), Q' = -sr(Upsilon+12B) at Q = 0, Upsilon = 6d(2 - rh^2/kappa) at the horizon, the equations for
                                 B, Q, f, f-B, r^2-4f, Q/B, and the inequalities for kappa <= (3+sqrt 3)/6. The continuity arguments are in the paper and are not checked by the program.
                                 Controls: a wrong factor in the first and in the second formula, and Q = 3B in place of Q = 4B, must be rejected.
+
+The subfolder uniqueness (new in version 2.2): the programs of Lemma 35 (the certificate), on which Theorem 25 depends. Run them inside that folder.
+
+11. uniqueness/first.cpp        C++17, no libraries:   c++ -O3 -ffp-contract=off -std=c++17 -o first first.cpp
+                                ./first control        the controls
+                                ./first cell 2.75 2.8  one cell 2.75 <= rho <= 2.8, rho = 1/(m r_h)^2
+                                ./first all PART PARTS all 326 cells, or the part PART = 0, ..., PARTS-1 of them. All of them need about 45 minutes on one core.
+12. uniqueness/second.py        needs numpy (tested with 2.1.3); other unknowns, own arithmetic, no code in common with first.cpp
+                                python3 second.py control
+                                python3 second.py cells FILE 11.111111111112 [part parts]     FILE contains the CELL lines of the first program
+                                All cells need about 100 minutes on one core.
+13. uniqueness/identities.py    standard library only: the identities used in Section 13, exact rational arithmetic on random points
+    uniqueness/ci.sh            the jobs of the workflow .github/workflows/uniqueness.yml. The option -ffp-contract=off is needed, and rounding to nearest (the default).
+
+What is proved: conditions (C1) and (C2) of Lemma 35 for every cell. The CELL lines contain the end points of the cell, the centre line (rc, e0, ..., e3 with
+eta = e0 + e1 t + e2 t^2 + e3 t^3, t = rho - rc), the half width w of the strip, x1, and the constants of the strip. The second program takes end points, centre line, w and x1
+as proposals, proves everything again with its own constants, and checks that the cells cover 0 <= rho <= 1/0.09 without gaps.
+The theorem may be used only if the last job of the workflow ends with the line   RESULT certificate (C) PASSED
+Green marks of single jobs are not enough. "OPEN" and "UNDECIDED" mean that an enclosure was too wide or that the statement is false; the programs do not decide between the two.
+
+                        first.cpp                                         second.py
+unknowns                x, s, X, X', b, g, w of equation (42)             x^2, a = s x, 1/a, X, X', b, g, y
+numbers                 power series in two parameters, degree 5 and 7, with rigorous bounds for the rest (both; separate code)
+order of the series     28                                                26
+parts of a box          16                                                12
+
+Names in the programs and in the paper:
+  beta_1, m_1, mu_1 (b1, m1, mu1)       delta_1, theta_1, omega_1 of Lemma 34; g', beta', l' are derivatives with respect to eta
+  Y, y                                  Upsilon, and y = -Upsilon/d
+  lam, del, w                           lambda, 1 - lambda = d/kappa, and w of the system; in the CELL lines w is the half width epsilon of the strip
+  Lemma C, certificate (C)              Lemma 34, Lemma 35
+  Lemma F; Lemma Y (a), (b)             Lemma 32; the formulas for Upsilon in the proof of Theorem 24
+  Lemma T+; end sets E, P, Y, F, T      Lemma 28 (a), (b); Lemmas 26, 29, 31, 32, 28
+  Theorem 1 (in the comment to ETAMAX)  Theorem 24
+Controls: 18 in the first and 17 in the second program; see Section 13. A wrong statement that is accepted makes the job fail.

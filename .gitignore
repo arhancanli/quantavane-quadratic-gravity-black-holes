@@ -3,3 +3,6 @@ __pycache__/
 *.log
 *.aux
 *.out
+programs/uniqueness/out/
+programs/uniqueness/cells/
+programs/uniqueness/first
