@@ -1,6 +1,6 @@
 # Black holes of quadratic gravity at every horizon radius but one, and the absence of particle-like vacuum solutions
 
-**Arhan Canli** (Quantavane). Preprint, version 1.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.2, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Quadratic gravity adds the squares of the curvature to the action of general relativity: γR − αC² + βR², with C the Weyl tensor. The theory has a massive spin-2 field of mass m, m² = γ/(2α). The paper is about static, spherically symmetric solutions without matter and without cosmological constant, for α, γ > 0 and β ≥ 0 (no tachyons).
 
@@ -24,6 +24,8 @@ The Ricci tensor of such a solution is given by two functions B and Q. Once they
 - H. Lü, A. Perkins, C. N. Pope and K. S. Stelle found these black holes **numerically** in 2015 ([arXiv:1502.01028](https://arxiv.org/abs/1502.01028), [arXiv:1508.00010](https://arxiv.org/abs/1508.00010)), above 0.876. The branch below is in Perkins' thesis (Imperial College London, 2016), in Goldstein and Mashiyane ([arXiv:1703.02803](https://arxiv.org/abs/1703.02803)) and in [arXiv:1704.05493](https://arxiv.org/abs/1704.05493).
 - K. Goldstein and V. Jejjala gave a computer-assisted **proof of existence** for m·r_h = 1 and nearby radii in September 2026 ([arXiv:2609.21797](https://arxiv.org/abs/2609.21797)), with error bounds that this work does not give.
 - The static mode was noted by B. Whitt in 1985, as described in Perkins' thesis, which also proves that there is no mode for m·r_h > 0.894. According to [arXiv:1704.05493](https://arxiv.org/abs/1704.05493) and to B. Kol ([arXiv:hep-th/0608001](https://arxiv.org/abs/hep-th/0608001)) it is the negative mode of Gross, Perry and Yaffe (1982), and there is only one. We do not claim that part (i) is new.
+- R. Gannouji, Y. Rodríguez Baez and M. Rozas-Rojas ([arXiv:2612.13401](https://arxiv.org/abs/2612.13401), December 2026) find **numerically** that Schwarzschild has a growing spherical mode for m·r_h < 0.876, which they call the known threshold. This number is our p\*. They do not treat the existence of other black holes.
+- S. Bhattacharyya ([arXiv:2610.24625](https://arxiv.org/abs/2610.24625), October 2026) computes **numerically** the response of both kinds of black holes to a tide, for the second kind between m·r_h ≈ 0.88 and 1.14.
 - That R = 0 follows from the trace of the field equations (W. Nelson, [arXiv:1010.3986](https://arxiv.org/abs/1010.3986), and Lü et al.).
 - For a regular centre and β = 0, H.-J. Schmidt **proved** in 1985 that there is no other solution near Minkowski space ([arXiv:gr-qc/0105107](https://arxiv.org/abs/gr-qc/0105107)), and left open whether one exists further away. Theorem 1 answers this question. Counting parameters and numerical work also suggested the result ([arXiv:1508.00010](https://arxiv.org/abs/1508.00010), [arXiv:2210.13877](https://arxiv.org/abs/2210.13877)).
 - Lü et al. also found the wormhole **numerically** ([arXiv:1508.00010](https://arxiv.org/abs/1508.00010), Section 9.2), and Silveravalle and Zuccotti give its mass, about 0.61 in units with m = 1 ([arXiv:2210.13877](https://arxiv.org/abs/2210.13877)). The first text gives the mass a negative sign; Theorem 11 gives a positive one. Perkins' thesis (p. 88) quotes r₀ ≈ 0.577198 for m = 1, which is outside our interval, and we do not know the reason for the difference.
@@ -47,6 +49,11 @@ Theorems 1 and 2 do not depend on them; the sharper bounds for p\* and Theorem 1
 | `shooting.py` | numerical solutions: the table of the paper, the sides of p\*, comparison with the published value at m·r_h = 1 |
 | `wormhole/first.py` | the inequalities for Theorem 11 (Lemma 12), ball arithmetic; needs `python-flint` (tested with 0.9.0), about one second |
 | `wormhole/second.py` | the same inequalities with other unknowns and its own interval arithmetic, standard library only, about 12 seconds |
+
+## Versions
+- 1.2 (24 December 2026): the two references arXiv:2612.13401 and arXiv:2610.24625 are added. The theorems, the proofs and the programs are unchanged.
+- 1.1 (24 December 2026): the wormhole, Theorem 11.
+- 1.0: Theorems 1 and 2.
 
 ## Status
 Not peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
