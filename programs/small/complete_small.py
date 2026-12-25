@@ -14,7 +14,8 @@ def check(d, say=print):
         except OSError: left.append('file %s is missing' % name); continue
         r = [x for x in L if x.startswith('RESULT')]
         if len(r) != 1 or not r[0].startswith(want): left.append('%s: %s' % (name, r[0][:80] if r else 'no result'))
-        if any(x.lstrip().startswith('OPEN') for x in L): left.append('%s: OPEN lines' % name)
+        o = sum(x.lstrip().startswith('OPEN') for x in L); w = 3 if name == 'small_control.txt' else 0      # three controls of rise.cpp have to stay open
+        if o != w: left.append('%s: %d OPEN lines, %d expected' % (name, o, w))
         for x in L:
             m = re.match(r'\s*covered: (\w) in \[([^,]+),([^\]]+)\], (.*)', x)
             if m: cov[name] = (m.group(1), float(m.group(2)), float(m.group(3)), m.group(4))
@@ -35,6 +36,7 @@ def artificial(d):
     Z.artificial(d)
     for name, want in WANT.items():
         t = ''
+        if name == 'small_control.txt': t = '  OPEN control\n' * 3
         if name == 'limit_up.txt': t = 'cells up(Z) 20 up(P) 0 down 0 open 0 steps 99\n'
         if 'horizon' in name: p = int(name[14]); t = '  covered: e in [%.17g,%.17g], s in [0.0039,0.6667], kappa = e/2 + s\n' % (4 * p / 400.0, 4 * (p + 1) / 400.0)
         if name == 'small_q1.txt': t = '  covered: R in [0,%.17g], |a| <= 0.01, |b| <= 0.005\n' % 0.1600001
@@ -49,7 +51,8 @@ def control():
             with open(p, 'w') as h: h.write(s.replace(a, b))
         return g
     faults = [('nothing', None, True), ('a file is missing', lambda d: os.remove(os.path.join(d, 'limit_torder.txt')), False), ('a failed job', edit('limit_tube.txt', 'PASSED', 'FAILED'), False),
-              ('an end point is moved', edit('zone_mid_0.txt', '0.64300000000000002', '0.64300000000000013'), False), ('an open cell', edit('zone_low_2.txt', ' OK ', ' NOT '), False), ('part of the horizon is missing', edit('small_horizon_2.txt', '[0.02', '[0.021'), False)]
+              ('an end point is moved', edit('zone_mid_0.txt', '0.64300000000000002', '0.64300000000000013'), False), ('an open cell', edit('zone_low_2.txt', ' OK ', ' NOT '), False), ('a control that has to stay open is closed', edit('small_control.txt', '  OPEN control\n' * 3, '  OPEN control\n' * 2), False), ('an open piece', edit('small_order.txt', 'RESULT', '  OPEN piece\nRESULT'), False),
+              ('part of the horizon is missing', edit('small_horizon_2.txt', '[0.02', '[0.021'), False)]
     bad = 0
     for text, f, want in faults:
         d = tempfile.mkdtemp(); artificial(d)
