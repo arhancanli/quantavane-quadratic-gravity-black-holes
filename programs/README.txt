@@ -1,5 +1,5 @@
 Programs for "Black holes of quadratic gravity at every horizon radius but one, and the absence of particle-like vacuum solutions"
-(Arhan Canli, Quantavane), version 3.0
+(Arhan Canli, Quantavane), version 3.1 (the programs are those of version 3.0)
 
 Programs 1 to 4: Python 3.9 or newer, no other packages. Run them inside this folder. Each needs about one second or less.
 Programs 5 and 6 are in the subfolder wormhole, programs 7 to 9 in the subfolder modes, program 10 in the subfolder horizon,
