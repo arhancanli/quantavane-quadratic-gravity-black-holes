@@ -28,8 +28,7 @@ For every horizon radius r_h with m·r_h ≠ p\* there is **exactly one** static
 What is counted: static, spherically symmetric vacuum solutions, outside a regular horizon with non-zero surface gravity, with one asymptotically flat end. Nothing is assumed about the mass, the curvature, the light rings or the rate of decay. Metrics that differ by a change of coordinates count as one. Schwarzschild is such a solution for every radius.
 
 **Theorem 36 (computer-assisted).** The statement of Theorem 25 holds for all m·r_h ≥ 0.2. The proof is the one of Theorem 25 with 1389 more intervals. They were checked in two runs, because the first one left eight intervals open: the first program stopped halving a box after 12 steps. The second run, with the limit 20 and no other change, certified these intervals and their neighbours, 40 in all, with both programs.
-<!-- JOINT CHECK: when it has ended with PASSED, replace the next line by: The joint check of the two runs has ended with PASSED: both programs have certified every one of the 1389 intervals, without a gap. -->
-**At the date of this version the joint check of the two runs is not yet complete:** the first program has certified all 1389 intervals; the second one has certified those of the second run and is still running on the others.
+The joint check of the two runs has ended with PASSED: both programs have certified every one of the 1389 intervals, without a gap.
 
 **Theorem 39 (computer-assisted).** The same for 0 < m·r_h ≤ 0.2. The proof is a different one: it follows the order of two solutions with the same horizon radius through a long throat. It follows that ½ x < r_h f′(r_h) ≤ ½ x + ⅗ x² + 5 x³ with x = m²·r_h², so the constant ½ in Theorem 24 cannot be replaced by a larger one.
 
