@@ -6,3 +6,13 @@ __pycache__/
 programs/uniqueness/out/
 programs/uniqueness/cells/
 programs/uniqueness/first
+programs/middle/out/
+programs/middle/cells/
+programs/middle/all/
+programs/middle/few/
+programs/middle/all86/
+programs/middle/all87/
+programs/middle/first
+programs/small/out/
+programs/small/all/
+programs/small/poly.h

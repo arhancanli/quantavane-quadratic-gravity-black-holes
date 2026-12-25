@@ -1,0 +1,50 @@
+name: Small radii
+# The computer-assisted parts of Section 15. The last job prints "RESULT small radii PASSED" only if nothing is missing or open; a green mark of a single job is not enough.
+on:
+  push:
+    paths: ['programs/small/**', '.github/workflows/small.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: programs/small
+jobs:
+  small:                   # independent of the other jobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    strategy: { fail-fast: false, matrix: { name: [entry, order, rise, rise0, rise1, rise2, rise3] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install --quiet numpy==2.1.3
+      - run: ./ci.sh small ${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'small_${{ matrix.name }}', path: 'programs/small/out/small_*.txt' }
+  limit:                   # independent of the other jobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    strategy: { fail-fast: false, matrix: { name: [exit, tube, torder, up, zone] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install --quiet numpy==2.1.3
+      - run: ./ci.sh limit ${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'limit_${{ matrix.name }}', path: "programs/small/out/limit_*.txt\nprograms/small/out/zone_*.txt\nprograms/small/out/test.txt" }
+  complete:                # reads all RESULT lines and compares the ranges exactly
+    needs: [small, limit]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'small_*', merge-multiple: true, path: 'programs/small/all' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'limit_*', merge-multiple: true, path: 'programs/small/all' }
+      - run: ./ci.sh verdict ${{ needs.small.result }} ${{ needs.limit.result }}
